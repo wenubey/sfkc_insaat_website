@@ -1,0 +1,21 @@
+SFKC İNŞAAT HARİTA - KURUMSAL RENK PALETİ
+
+SFKC logosundan analiz edilerek elde edilen resmi kurumsal renk kodları aşağıdadır:
+
+1. KEL MAVİ / LACİVERT (Başlıklar, Butonlar, CTA ve Vurgu Elemanları)
+   - HEX Kodu: #28206b
+   - RGB Değeri: rgb(40, 32, 107)
+   - HSL Değeri: hsl(246, 54%, 27%)
+   - Kullanım Alanı: Sitedeki tüm birincil başlıklar (headings), eyleme çağrı butonları (CTA), bağlantı linkleri ve marka vurguları.
+
+2. BEYAZ (Sayfa Arka Planı ve Geniş Alanlar)
+   - HEX Kodu: #ffffff
+   - RGB Değeri: rgb(255, 255, 255)
+   - HSL Değeri: hsl(0, 0%, 100%)
+   - Kullanım Alanı: Sitenin ana gövdesi, arka plan kaplamaları ve genel olarak sayfa çoğunluğu.
+
+3. DESTEKLEYİCİ KOYU MAVİ (Kenarlıklar ve Hover Durumları)
+   - HEX Kodu: #221c6a
+   - RGB Değeri: rgb(34, 28, 106)
+   - HSL Değeri: hsl(245, 58%, 26%)
+   - Kullanım Alanı: Kart sınırları, buton hover efektleri ve derinlik katmanları.

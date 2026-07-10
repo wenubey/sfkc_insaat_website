@@ -1,0 +1,2474 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SFKC İnşaat Harita | Yol Yapımı, Altyapı Taahhüt &amp; Harita Mühendisliği</title>
+    <meta name="description" content="SFKC İnşaat Harita San. ve Tic. Ltd. Şti. yol yapımı, altyapı taahhüt hizmetleri ve ileri teknoloji harita imar uygulamaları sunan köklü bir mühendislik firmasıdır.">
+    <meta name="keywords" content="sfkc inşaat, sfkc harita, imar uygulaması, harita mühendisliği, altyapı taahhüt, yol yapımı, plankote, yol projesi, gps ölçümü">
+    
+    <!-- OpenGraph Meta Tags -->
+    <meta property="og:title" content="SFKC İnşaat Harita | Yol Yapımı, Altyapı Taahhüt &amp; Harita Mühendisliği">
+    <meta property="og:description" content="İleri teknoloji harita ölçümleri, yol yapımı ve altyapı taahhüt projeleri.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Performance Optimized Embedded Styles -->
+    <style>
+        /* --- 1. DESIGN TOKENS & VARIABLES --- */
+        :root {
+            /* Corporate Brand Colors (Navy base from SFKC Logo) */
+            --brand-navy: #28206b;
+            --brand-navy-rgb: 40, 32, 107;
+            --brand-navy-light: #3c3573;
+            --brand-blue: #221c6a;
+            --accent-color: var(--brand-navy);
+            
+            /* Light Theme (Default Corporate - White Dominant) */
+            --bg-primary: #ffffff;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #f8fafc;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --border-color: rgba(40, 32, 107, 0.08);
+            --navbar-bg: rgba(255, 255, 255, 0.95);
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --glass-border: rgba(40, 32, 107, 0.08);
+            --shadow-color: rgba(40, 32, 107, 0.04);
+            --gradient-navy: linear-gradient(135deg, #28206b 0%, #3c3573 50%, #221c6a 100%);
+            
+            /* Layout & Transitions */
+            --header-height: 90px;
+            --header-shrink-height: 70px;
+            --container-width: 1240px;
+            --border-radius-sm: 4px;
+            --border-radius-md: 8px;
+            --border-radius-lg: 16px;
+            --font-heading: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-normal: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+
+
+        /* --- 2. BASE RESET & GENERAL --- */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--header-shrink-height);
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.6;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            transition: background-color var(--transition-normal), color var(--transition-normal);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            background: none;
+            border: none;
+            outline: none;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            height: auto;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Grid Utilities & Patterns */
+        .grid-pattern {
+            background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* --- 3. PREMIUM UI COMPONENTS --- */
+        .gradient-text {
+            background: var(--gradient-navy);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--brand-navy);
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(28, 42, 107, 0.2);
+        }
+
+
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+            box-shadow: 0 6px 20px rgba(var(--brand-navy-rgb), 0.3);
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--text-primary);
+            color: var(--bg-primary);
+            border-color: var(--text-primary);
+            transform: translateY(-2px);
+        }
+
+        .btn-block {
+            display: flex;
+            width: 100%;
+        }
+
+        .btn-arrow {
+            width: 16px;
+            height: 16px;
+            margin-left: 8px;
+            transition: transform var(--transition-fast);
+        }
+
+        .btn:hover .btn-arrow {
+            transform: translateX(4px);
+        }
+
+        /* Glassmorphism Panel */
+        .glass-panel {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(16px) saturate(120%);
+            -webkit-backdrop-filter: blur(16px) saturate(120%);
+            border-radius: var(--border-radius-md);
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+
+        /* --- 4. HEADER & NAVBAR (Corporate Redesign) --- */
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            z-index: 1000;
+            transition: height var(--transition-normal), background-color var(--transition-normal), box-shadow var(--transition-normal);
+            border-bottom: 1px solid transparent;
+        }
+
+        .main-header.scrolled {
+            height: var(--header-shrink-height);
+            background-color: var(--navbar-bg);
+            backdrop-filter: blur(16px) saturate(120%);
+            -webkit-backdrop-filter: blur(16px) saturate(120%);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 5px 20px var(--shadow-color);
+        }
+
+        .header-container {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Embedded Vector Logo for SFKC */
+        .logo-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+        }
+
+        .logo-img {
+            height: 77px;
+            width: auto;
+            display: block;
+            transition: opacity var(--transition-normal);
+        }
+
+        .logo-img:hover {
+            opacity: 0.85;
+        }
+
+
+
+        /* Nav Menu Links */
+        .desktop-nav {
+            height: 100%;
+        }
+
+        .nav-list {
+            display: flex;
+            height: 100%;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-link {
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            position: relative;
+            padding: 8px 0;
+            color: var(--text-primary);
+            opacity: 0.85;
+        }
+
+        .nav-link:hover {
+            opacity: 1;
+            color: var(--accent-color);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            transition: width var(--transition-fast);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Actions buttons */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .theme-toggle-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            transition: all var(--transition-fast);
+        }
+
+        .theme-toggle-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            background-color: rgba(28, 42, 107, 0.05);
+        }
+
+        .theme-icon {
+            width: 18px;
+            height: 18px;
+            position: absolute;
+            transition: transform 0.5s ease, opacity 0.5s ease;
+        }
+
+
+
+        .mobile-nav-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 26px;
+            height: 18px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .mobile-nav-toggle .bar {
+            width: 100%;
+            height: 2px;
+            background-color: var(--text-primary);
+            transition: transform var(--transition-normal), opacity var(--transition-normal);
+        }
+
+        .mobile-nav-toggle.open .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+        .mobile-nav-toggle.open .bar:nth-child(2) { opacity: 0; }
+        .mobile-nav-toggle.open .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+        /* Mobile Menu Drawer */
+        .mobile-nav-drawer {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100vh;
+            background-color: var(--bg-primary);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: right var(--transition-normal);
+        }
+
+        .mobile-nav-drawer.open {
+            right: 0;
+        }
+
+        .mobile-nav-list {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .mobile-nav-link {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-primary);
+        }
+
+        .mobile-nav-link:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- 5. HERO SECTION --- */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-slides {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            z-index: 1;
+            transition: opacity var(--transition-slow) ease-in-out;
+            transform: scale(1.02);
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            z-index: 2;
+            animation: kenBurns 10s forwards ease-out;
+        }
+
+        @keyframes kenBurns {
+            to { transform: scale(1.06); }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.45) 50%, rgba(255, 255, 255, 0.2) 100%);
+            z-index: 3;
+        }
+
+        body.dark-theme .hero-overlay {
+            background: linear-gradient(135deg, rgba(11, 13, 19, 0.85) 0%, rgba(18, 21, 32, 0.95) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            padding-top: var(--header-height);
+        }
+
+        .hero-text-wrapper {
+            max-width: 780px;
+        }
+
+        .hero-tagline {
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.25em;
+            color: var(--accent-color);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: 3.6rem;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.01em;
+            color: var(--brand-navy);
+            margin-bottom: 24px;
+        }
+
+        body.dark-theme .hero-title {
+            color: #ffffff;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 620px;
+        }
+
+        body.dark-theme .hero-description {
+            color: #e2e8f0;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+        }
+
+        /* Slider Controls */
+        .hero-controls {
+            position: absolute;
+            bottom: 50px;
+            right: 80px;
+            display: flex;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .hero-control-btn {
+            width: 48px;
+            height: 48px;
+            border: 1px solid rgba(40, 32, 107, 0.2);
+            border-radius: 50%;
+            color: var(--brand-navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(5px);
+            transition: all var(--transition-fast);
+        }
+
+        body.dark-theme .hero-control-btn {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-control-btn:hover {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+        }
+
+        .hero-control-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .hero-dots {
+            position: absolute;
+            bottom: 64px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .hero-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: rgba(40, 32, 107, 0.2);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        body.dark-theme .hero-dot {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .hero-dot.active {
+            width: 24px;
+            border-radius: 4px;
+            background-color: var(--accent-color);
+        }
+
+        /* Scroll indicator mouse */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 80px;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            color: var(--brand-navy);
+            opacity: 0.7;
+        }
+
+        body.dark-theme .scroll-indicator {
+            color: #ffffff;
+        }
+
+        .indicator-mouse {
+            width: 22px;
+            height: 36px;
+            border: 2px solid var(--brand-navy);
+            border-radius: 11px;
+            position: relative;
+        }
+
+        body.dark-theme .indicator-mouse {
+            border: 2px solid #ffffff;
+        }
+
+        .indicator-wheel {
+            width: 4px;
+            height: 8px;
+            background-color: var(--brand-navy);
+            border-radius: 2px;
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: mouseScroll 1.8s infinite;
+        }
+
+        body.dark-theme .indicator-wheel {
+            background-color: #ffffff;
+        }
+
+        @keyframes mouseScroll {
+            0% { top: 6px; opacity: 1; }
+            50% { top: 16px; opacity: 0; }
+            100% { top: 6px; opacity: 1; }
+        }
+
+        .indicator-text {
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        /* --- 6. STATS SECTION --- */
+        .stats-section {
+            padding: 50px 0;
+            position: relative;
+            z-index: 20;
+            margin-top: -50px;
+        }
+
+        .stats-banner {
+            background-color: var(--bg-secondary);
+            padding: 30px 40px;
+            box-shadow: 0 15px 35px var(--shadow-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-md);
+        }
+
+        .stats-banner-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .stats-banner-badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--brand-blue), var(--brand-navy));
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: var(--border-radius-sm);
+            min-width: 120px;
+            box-shadow: 0 8px 20px rgba(40, 32, 107, 0.25);
+        }
+
+        .badge-year {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .badge-text {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            margin-top: 2px;
+            opacity: 0.9;
+        }
+
+        .stats-banner-divider {
+            width: 1px;
+            height: 50px;
+            background-color: var(--border-color);
+        }
+
+        .stats-banner-desc {
+            font-size: 1.05rem;
+            color: var(--text-primary);
+            line-height: 1.6;
+            margin: 0;
+            max-width: 800px;
+        }
+
+        .highlight-text {
+            color: var(--brand-navy);
+            font-weight: 700;
+        }
+
+        body.dark-theme .highlight-text {
+            color: var(--brand-blue);
+        }
+
+        @media (max-width: 768px) {
+            .stats-banner {
+                padding: 25px 20px;
+            }
+            .stats-banner-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            .stats-banner-divider {
+                width: 50px;
+                height: 1px;
+            }
+            .stats-banner-desc {
+                font-size: 0.95rem;
+            }
+        }
+
+        /* --- 7. CORPORATE SECTION HEADER --- */
+        .section-header {
+            margin-bottom: 50px;
+            max-width: 650px;
+        }
+
+        .section-header.text-center {
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-family: var(--font-heading);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            color: var(--accent-color);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2.4rem;
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -0.015em;
+        }
+
+        /* --- 8. SERVICES (İnşaat & Harita - 2 Main Columns) --- */
+        .services-section {
+            padding: 90px 0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .service-panel {
+            padding: 36px 30px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 440px;
+        }
+
+        .service-panel-header {
+            z-index: 5;
+        }
+
+        .service-type-badge {
+            font-family: var(--font-heading);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent-color);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .service-panel h3 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .service-panel p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .service-features-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            z-index: 5;
+        }
+
+        .service-feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .service-feature-item svg {
+            width: 16px;
+            height: 16px;
+            color: var(--accent-color);
+            flex-shrink: 0;
+        }
+
+        /* Geometric topographic line deco on background */
+        .topo-deco {
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            width: 250px;
+            height: 250px;
+            opacity: 0.08;
+            pointer-events: none;
+            stroke: var(--text-primary);
+        }
+
+        body.dark-theme .topo-deco {
+            opacity: 0.05;
+            stroke: #ffffff;
+        }
+
+        /* --- 9. PORTFOLIO SECTION --- */
+        .portfolio-section {
+            padding: 90px 0;
+            background-color: var(--bg-secondary);
+        }
+
+        .portfolio-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 50px;
+        }
+
+        .filter-controls {
+            display: flex;
+            gap: 6px;
+            border: 1px solid var(--border-color);
+            padding: 4px;
+            border-radius: var(--border-radius-sm);
+            background-color: var(--bg-primary);
+        }
+
+        .filter-btn {
+            font-family: var(--font-heading);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 8px 14px;
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all var(--transition-fast);
+        }
+
+        .filter-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .filter-btn.active {
+            background-color: var(--brand-navy);
+            color: #ffffff;
+        }
+
+        body.dark-theme .filter-btn.active {
+            background-color: var(--brand-blue);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .portfolio-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-md);
+            overflow: hidden;
+            box-shadow: 0 10px 25px var(--shadow-color);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px var(--shadow-color);
+        }
+
+        .portfolio-card.hide {
+            display: none;
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .portfolio-overlay {
+            width: 100%;
+            padding: 20px;
+            background-color: var(--bg-secondary);
+            opacity: 1 !important;
+            display: flex;
+            align-items: flex-start;
+            position: relative;
+            z-index: 2;
+        }
+
+        body.dark-theme .portfolio-overlay {
+            background-color: var(--bg-secondary);
+        }
+
+        .portfolio-details {
+            transform: none !important;
+            width: 100%;
+        }
+
+        .portfolio-category {
+            font-family: var(--font-heading);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: var(--brand-blue);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        body.dark-theme .portfolio-category {
+            color: var(--accent-color);
+        }
+
+        .portfolio-name {
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--brand-navy);
+            margin-bottom: 6px;
+        }
+
+        body.dark-theme .portfolio-name {
+            color: #ffffff;
+        }
+
+        .portfolio-location {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .portfolio-card:hover .portfolio-img { transform: scale(1.05); }
+
+        .portfolio-info-note {
+            text-align: center;
+            margin-top: 40px;
+            padding: 18px 24px;
+            background-color: var(--bg-secondary);
+            border: 1px dashed var(--border-color);
+            border-radius: var(--border-radius-md);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        .portfolio-info-note p {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* --- 10. BEFORE/AFTER GEODESIC SLIDER --- */
+        .visualizer-section {
+            padding: 90px 0;
+        }
+
+        .visualizer-grid {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .visualizer-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .visualizer-lead {
+            font-size: 1.2rem;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .visualizer-text {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .visualizer-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 10px;
+        }
+
+        .visualizer-step-item {
+            display: flex;
+            gap: 16px;
+        }
+
+        .step-num {
+            width: 28px;
+            height: 28px;
+            background-color: var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            flex-shrink: 0;
+        }
+
+        .step-content strong {
+            display: block;
+            font-size: 0.95rem;
+            margin-bottom: 2px;
+        }
+
+        .step-content p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* The Visualizer Drag Area */
+        .ba-visualizer {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .ba-slider-container {
+            position: relative;
+            width: 100%;
+            height: 380px;
+            border-radius: var(--border-radius-md);
+            overflow: hidden;
+            box-shadow: 0 15px 30px var(--shadow-color);
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .ba-slider-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        .ba-image-after { z-index: 10; }
+        
+        .ba-image-before-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%;
+            height: 100%;
+            z-index: 20;
+            overflow: hidden;
+            transition: width 0.05s ease-out;
+        }
+
+        .ba-image-before {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .ba-slider-container .ba-image-before {
+            width: 580px; /* Base static width synced in script */
+            max-width: none;
+        }
+
+        .ba-slider-handle {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 4px;
+            height: 100%;
+            background-color: var(--accent-color);
+            z-index: 30;
+            cursor: ew-resize;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transform: translateX(-50%);
+            transition: left 0.05s ease-out;
+        }
+
+        .handle-line {
+            width: 2px;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .handle-button {
+            width: 36px;
+            height: 36px;
+            background-color: var(--bg-primary);
+            border: 2px solid var(--accent-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-color);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: transform var(--transition-fast);
+        }
+
+        .ba-slider-handle:hover .handle-button { transform: scale(1.1); }
+        .handle-button svg { width: 12px; height: 12px; }
+        .ba-label {
+            position: absolute;
+            bottom: 20px;
+            background: rgba(28, 42, 107, 0.85);
+            color: #ffffff;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 6px 12px;
+            border-radius: var(--border-radius-sm);
+            z-index: 25;
+        }
+        .before-label { left: 20px; }
+        .after-label { right: 20px; }
+
+        /* --- 11. CONTACT SECTION & FORMS --- */
+        .contact-section {
+            padding: 90px 0;
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 60px;
+            align-items: flex-start;
+        }
+
+        .contact-details-list {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            margin-top: 30px;
+        }
+
+        .contact-detail-item {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .contact-detail-icon {
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--bg-primary);
+            flex-shrink: 0;
+        }
+
+        .contact-detail-icon svg { width: 18px; height: 18px; }
+        
+        .contact-detail-text span {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .contact-detail-text a, .contact-detail-text address {
+            font-family: var(--font-heading);
+            font-size: 1.05rem;
+            font-weight: 600;
+            font-style: normal;
+            color: var(--text-primary);
+        }
+
+        .contact-detail-text a:hover { color: var(--accent-color); }
+
+        /* Floating Input labels */
+        .contact-form-card {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-md);
+            padding: 40px;
+            box-shadow: 0 15px 30px var(--shadow-color);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .form-group input, 
+        .form-group textarea, 
+        .form-group select {
+            width: 100%;
+            padding: 16px 0 8px 0;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            transition: border-color var(--transition-fast);
+        }
+
+        .form-group textarea { resize: none; }
+        .form-group input:focus, 
+        .form-group textarea:focus, 
+        .form-group select:focus {
+            border-color: var(--accent-color);
+        }
+
+        .form-group label {
+            position: absolute;
+            top: 16px;
+            left: 0;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            pointer-events: none;
+            transition: all var(--transition-fast);
+        }
+
+        .form-group input:focus ~ label,
+        .form-group input:not(:placeholder-shown) ~ label,
+        .form-group textarea:focus ~ label,
+        .form-group textarea:not(:placeholder-shown) ~ label {
+            top: -6px;
+            font-size: 0.75rem;
+            color: var(--accent-color);
+            letter-spacing: 0.05em;
+        }
+
+        .form-group select {
+            appearance: none;
+            -webkit-appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .form-group select ~ .select-label { top: 16px; }
+        .form-group select:focus ~ .select-label,
+        .form-group select:valid ~ .select-label {
+            top: -6px;
+            font-size: 0.75rem;
+            color: var(--accent-color);
+        }
+
+        .form-group::after {
+            content: '';
+            position: absolute;
+            right: 5px;
+            top: 20px;
+            width: 8px;
+            height: 8px;
+            border-right: 1.5px solid var(--text-secondary);
+            border-bottom: 1.5px solid var(--text-secondary);
+            transform: rotate(45deg);
+            pointer-events: none;
+            transition: transform var(--transition-fast);
+        }
+
+        .form-group:focus-within::after {
+            transform: rotate(-135deg);
+            border-color: var(--accent-color);
+        }
+
+        .form-group:not(:has(select))::after { display: none; }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0; width: 0;
+        }
+
+        .checkbox-group label {
+            position: relative;
+            padding-left: 24px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            user-select: none;
+        }
+
+        .checkbox-group label a { color: var(--accent-color); }
+        .checkbox-group label::before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 0;
+            width: 16px;
+            height: 16px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-primary);
+            border-radius: var(--border-radius-sm);
+            transition: all var(--transition-fast);
+        }
+
+        .checkbox-group input[type="checkbox"]:checked ~ label::before {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        .checkbox-group label::after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            width: 4px;
+            height: 7px;
+            border: solid #ffffff;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+        }
+
+        .checkbox-group input[type="checkbox"]:checked ~ label::after { opacity: 1; }
+        .error-msg {
+            display: none;
+            font-size: 0.75rem;
+            color: #ef4444;
+            margin-top: 4px;
+        }
+        .form-group.has-error .error-msg, 
+        .checkbox-group.has-error .error-msg { display: block; }
+        .form-response {
+            margin-top: 16px;
+            font-size: 0.85rem;
+            text-align: center;
+            border-radius: var(--border-radius-sm);
+            padding: 10px;
+            display: none;
+        }
+        .form-response.success {
+            display: block;
+            background-color: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        .form-response.error {
+            display: block;
+            background-color: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        /* --- 12. FOOTER (Matches Corporate Redesign) --- */
+        .main-footer {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-top {
+            padding: 70px 0 50px 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 0.9fr 0.9fr 0.8fr;
+            gap: 40px;
+        }
+
+        .footer-brand-col {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-tagline {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+        }
+
+        .social-links a:hover {
+            color: var(--accent-color);
+            border-color: var(--accent-color);
+            background-color: rgba(28, 42, 107, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .social-links svg { width: 15px; height: 15px; }
+        .footer-links-col h3 {
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+            padding-left: 4px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border-color);
+            padding: 24px 0;
+        }
+
+        .footer-bottom-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .copyright {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-bottom-links a {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .footer-bottom-links a:hover { color: var(--accent-color); }
+
+        /* --- 13. ANIMATIONS & TRANSITIONS --- */
+        .scroll-anim {
+            opacity: 0;
+            transition: opacity var(--transition-slow), transform var(--transition-slow);
+        }
+
+        .scroll-anim.animate-fade-in { transform: translateY(0); }
+        .scroll-anim.animate-slide-up { transform: translateY(30px); }
+        .scroll-anim.reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 { transition-delay: 0.15s; }
+        .delay-2 { transition-delay: 0.3s; }
+        .delay-3 { transition-delay: 0.45s; }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background-color: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb {
+            background-color: var(--border-color);
+            border-radius: 4px;
+            border: 2px solid var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb:hover { background-color: var(--accent-color); }
+
+        /* --- 14. RESPONSIVE MEDIA QUERIES --- */
+        @media (max-width: 1200px) {
+            :root { --container-width: 960px; }
+            .hero-title { font-size: 2.8rem; }
+            .service-panel { min-height: 420px; padding: 36px; }
+            .ba-slider-container { height: 300px; }
+        }
+
+        @media (max-width: 992px) {
+            :root {
+                --container-width: 720px;
+                --header-height: 80px;
+            }
+            .desktop-nav { display: none; }
+            .mobile-nav-toggle { display: flex; }
+            .hero-title { font-size: 2.4rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .services-grid { grid-template-columns: 1fr; gap: 30px; }
+            .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+            .visualizer-grid { grid-template-columns: 1fr; gap: 30px; }
+            .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            :root { --container-width: 100%; }
+            .hero-title { font-size: 2rem; }
+            .hero-description { font-size: 1rem; }
+            .hero-actions { flex-direction: column; gap: 10px; }
+            .hero-controls, .scroll-indicator { display: none; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .portfolio-header-row { flex-direction: column; align-items: flex-start; gap: 20px; }
+            .filter-controls { width: 100%; overflow-x: auto; white-space: nowrap; }
+            .portfolio-grid { grid-template-columns: 1fr; }
+            .contact-form-card { padding: 30px 20px; }
+            .form-row { grid-template-columns: 1fr; gap: 0; }
+            .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+            .footer-bottom-container { flex-direction: column; gap: 12px; text-align: center; }
+            .footer-bottom-links { flex-wrap: wrap; justify-content: center; gap: 12px; }
+            .ba-slider-container { height: 220px; }
+        }
+    </style>
+</head>
+<body class="light-theme">
+    <!-- Header / Navigation -->
+    <header class="main-header" id="main-header">
+        <div class="container header-container">
+            <a href="#" class="logo-link" id="logo">
+                <img src="sfkc_logo_transparent.png" alt="SFKC İnşaat Harita Logo" class="logo-img">
+            </a>
+            
+            <nav class="desktop-nav" aria-label="Ana Menü">
+                <ul class="nav-list">
+                    <li><a href="#about" class="nav-link">Kurumsal</a></li>
+                    <li><a href="#services" class="nav-link">Hizmetlerimiz</a></li>
+                    <li><a href="#portfolio" class="nav-link">Projelerimiz</a></li>
+                    <li><a href="#visualizer" class="nav-link">Ölçüm & Uygulama</a></li>
+                    <li><a href="hakkimizda.html" class="nav-link">Hakkımızda</a></li>
+                    <li><a href="#contact" class="nav-link">İletişim</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button class="mobile-nav-toggle" id="mobile-menu-btn" aria-label="Menüyü Aç/Kapat" aria-expanded="false">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-drawer" id="mobile-drawer">
+        <ul class="mobile-nav-list">
+            <li><a href="#about" class="mobile-nav-link">Kurumsal</a></li>
+            <li><a href="#services" class="mobile-nav-link">Hizmetlerimiz</a></li>
+            <li><a href="#portfolio" class="mobile-nav-link">Projelerimiz</a></li>
+            <li><a href="#visualizer" class="mobile-nav-link">Ölçüm & Uygulama</a></li>
+            <li><a href="hakkimizda.html" class="mobile-nav-link">Hakkımızda</a></li>
+            <li><a href="#contact" class="mobile-nav-link">İletişim</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Page Elements -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section" id="hero">
+            <div class="hero-slides">
+                <!-- Surveying & Construction Visuals -->
+                <div class="hero-slide active" style="background-image: url('hero_road_construction_site.jpg');"></div>
+                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1920&q=85');"></div>
+                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1920&q=85');"></div>
+            </div>
+            
+            <div class="hero-overlay"></div>
+            
+            <div class="container hero-content">
+                <div class="hero-text-wrapper">
+                    <span class="hero-tagline scroll-anim animate-fade-in">YOL • ALTYAPI • HARİTA • İNŞAAT</span>
+                    <h1 class="hero-title scroll-anim animate-slide-up">
+                        Altyapıda Güç, Ölçümde <span class="gradient-text">Milimetrik Hassasiyet</span>
+                    </h1>
+                    <p class="hero-description scroll-anim animate-slide-up delay-1">
+                        SFKC İnşaat Harita; otoyol taahhüt projeleri, modern harita mühendisliği ve İHA / drone destekli yüksek hassasiyetli arazi ölçüm teknolojilerinde, uzun süredir birlikte çalıştığımız alanında uzman kadromuzla geleceğin altyapısını inşa ediyor.
+                    </p>
+                    <div class="hero-actions scroll-anim animate-slide-up delay-2">
+                        <a href="#services" class="btn btn-primary">Hizmet Alanları</a>
+                        <a href="#contact" class="btn btn-secondary">Projeleri Planlayalım</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Controls -->
+            <div class="hero-controls">
+                <button class="hero-control-btn" id="hero-prev" aria-label="Önceki Görsel">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+                <button class="hero-control-btn" id="hero-next" aria-label="Sonraki Görsel">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+            </div>
+            
+            <!-- Dots -->
+            <div class="hero-dots" id="hero-dots">
+                <button class="hero-dot active" data-index="0" aria-label="1. Slayt"></button>
+                <button class="hero-dot" data-index="1" aria-label="2. Slayt"></button>
+                <button class="hero-dot" data-index="2" aria-label="3. Slayt"></button>
+            </div>
+            
+            <!-- ScrollIndicator -->
+            <a href="#about" class="scroll-indicator" aria-label="Aşağı Kaydır">
+                <span class="indicator-mouse"><span class="indicator-wheel"></span></span>
+                <span class="indicator-text">Aşağı Kaydır</span>
+            </a>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section" id="stats">
+            <div class="container">
+                <div class="stats-banner scroll-anim animate-fade-in">
+                    <div class="stats-banner-content">
+                        <div class="stats-banner-badge">
+                            <span class="badge-year">2006</span>
+                            <span class="badge-text">'DAN BERİ</span>
+                        </div>
+                        <div class="stats-banner-divider"></div>
+                        <p class="stats-banner-desc">
+                            Yol yapımı, altyapı taahhüdü, harita mühendisliği ve drone ile arazi ölçümlerinde, <span class="highlight-text">uzun süredir birlikte çalıştığımız alanında uzman kadromuzla</span> güven ve milimetrik hassasiyet sunuyoruz.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Corporate Section -->
+        <section class="about-section" id="about">
+            <div class="container grid-pattern" style="padding: 20px 0;">
+                <div class="section-header scroll-anim animate-slide-up">
+                    <span class="section-subtitle">KURUMSAL KİMLİK</span>
+                    <h2 class="section-title">SFKC İNŞAAT HARİTA SAN. VE TİC.LTD.ŞTİ.</h2>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center;">
+                    <div class="scroll-anim animate-fade-in">
+                        <img src="https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=800&q=80" alt="Harita Ölçüm Cihazı Mühendislik Çalışması" style="border-radius: var(--border-radius-md); box-shadow: 0 15px 30px var(--shadow-color); width: 100%; height: 350px; object-fit: cover;">
+                    </div>
+                    
+                    <div class="scroll-anim animate-slide-up delay-1" style="display: flex; flex-direction: column; gap: 20px;">
+                        <h3 style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 700; color: var(--brand-navy);">Hassas Koordinatlar, Güçlü Altyapı</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7;">
+                            SFKC İNŞAAT HARİTA, karayolu ve altyapı inşası, harita mühendisliği ve drone tabanlı arazi ölçüm teknolojilerinde uzmanlaşmıştır. Güçlü makine parkımız ve uzun süredir birlikte çalıştığımız alanında uzman kadromuzla, projelerinizi milimetrik hassasiyetle ölçüyor ve en yüksek kalitede inşa ediyoruz.
+                        </p>
+                        <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7;">
+                            İnsansız hava araçlarımız (İHA) ile geniş arazileri havadan fotogrametrik olarak tarayarak santimetre düzeyinde doğrulukla sayısal arazi modelleri çıkarıyor, elde edilen verileri yol, kavşak ve hafriyat projelerimizde altlık olarak kullanıyoruz.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section (İnşaat vs Harita) -->
+        <section class="services-section" id="services">
+            <div class="container">
+                <div class="section-header scroll-anim animate-slide-up">
+                    <span class="section-subtitle">UZMANLIK ALANLARIMIZ</span>
+                    <h2 class="section-title">Hizmet <span class="gradient-text">Kapsamımız</span></h2>
+                </div>
+                
+                <div class="services-grid">
+                    <!-- Service 1: Yol İnşaatı -->
+                    <div class="service-panel glass-panel scroll-anim animate-slide-up">
+                        <svg class="topo-deco" viewBox="0 0 100 100" fill="none">
+                            <path d="M10 80 L90 80 M10 70 L90 70" stroke-width="0.5" stroke-dasharray="1 1"/>
+                            <path d="M50 5 L50 95" stroke-width="0.5" stroke-dasharray="3 3"/>
+                        </svg>
+                        <div class="service-panel-header">
+                            <span class="service-type-badge">ALTYAPI & TAAHHÜT</span>
+                            <h3>Yol & Altyapı İnşaatı</h3>
+                            <p>Otoyollar, şehir içi bağlantı yolları, sanat yapıları, köprüler, asfalt serimi, stabilize dolgu ve her türlü altyapı işlerini geniş makine parkımızla üstleniyoruz.</p>
+                        </div>
+                        <div class="service-features-list">
+                            <div class="service-feature-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>Otoyol & Asfalt Yapımı</span>
+                            </div>
+                            <div class="service-feature-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>Köprü & Sanat Yapıları</span>
+                            </div>
+                            <div class="service-feature-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>Hafriyat & Kazı Dolgu</span>
+                            </div>
+                            <div class="service-feature-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>Alt Yapı Boru Hatları</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service 2: Harita Mühendisliği -->
+                    <div class="service-panel glass-panel scroll-anim animate-slide-up delay-1">
+                        <svg class="topo-deco" viewBox="0 0 100 100" fill="none">
+                            <circle cx="50" cy="50" r="30" stroke-width="0.3"/>
+                            <circle cx="50" cy="50" r="45" stroke-width="0.3"/>
+                            <line x1="50" y1="5" x2="50" y2="95" stroke-width="0.3" stroke-dasharray="2 2"/>
+                            <line x1="5" y1="50" x2="95" y2="50" stroke-width="0.3" stroke-dasharray="2 2"/>
+                        </svg>
+                        <div class="service-panel-header">
+                            <span class="service-type-badge">JEODEZİ & KADASTRO</span>
+                            <h3>Harita Hizmetleri</h3>
+                            <p>İmar planı uygulamaları, parselasyon, sınır tespiti (aplikasyon), plankote, kadastro ölçümleri, kat irtifakı ve yol/kanal güzergah projeleri hazırlıyoruz.</p>
+                        </div>
+                        <div class="service-features-list">
+                            <div class="service-feature-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>İmar Uygulaması (Madde 18)</span>
+                            </div>
+                            <div class="service-feature-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>Sınır Aplikasyonu</span>
+                            </div>
+                            <div class="service-feature-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>Plankote & Boykesit</span>
+                            </div>
+                            <div class="service-feature-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>Yol Güzergah Projeleri</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service 3: Drone / İHA -->
+                    <div class="service-panel glass-panel scroll-anim animate-slide-up delay-2">
+                        <svg class="topo-deco" viewBox="0 0 100 100" fill="none">
+                            <path d="M10 20 L25 10 L50 25 L75 10 L90 20 L50 50 Z" stroke-width="0.3"/>
+                            <circle cx="50" cy="50" r="10" stroke-width="0.3"/>
+                        </svg>
+                        <div class="service-panel-header">
+                            <span class="service-type-badge">FOTOGRAMETRİ & İHA</span>
+                            <h3>Drone ile Ölçümler</h3>
+                            <p>İnsansız Hava Araçları (İHA) ile geniş arazileri havadan tarıyor; ortofoto haritalar, 3D arazi modelleri, maden kübaj hesapları ve nokta bulutu verileri üretiyoruz.</p>
+                        </div>
+                        <div class="service-features-list">
+                            <div class="service-feature-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>Havadan Ortofoto Harita</span>
+                            </div>
+                            <div class="service-feature-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>3D Arazi Modelleme</span>
+                            </div>
+                            <div class="service-feature-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>Maden Kübaj Hesabı</span>
+                            </div>
+                            <div class="service-feature-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>Sayısal Yükseklik Modeli</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section class="portfolio-section" id="portfolio">
+            <div class="container">
+                <div class="portfolio-header-row scroll-anim animate-slide-up">
+                    <div class="section-header">
+                        <span class="section-subtitle">BAŞARI TABLOMUZ</span>
+                        <h2 class="section-title">Tamamlanan <span class="gradient-text">Projelerimiz</span></h2>
+                    </div>
+                    <div class="filter-controls" id="filter-controls">
+                        <button class="filter-btn active" data-filter="all">Tümü</button>
+                        <button class="filter-btn" data-filter="yol">Yol & Altyapı</button>
+                        <button class="filter-btn" data-filter="harita">Harita & İmar</button>
+                        <button class="filter-btn" data-filter="drone">Drone Ölçüm</button>
+                    </div>
+                </div>
+                
+                <div class="portfolio-grid" id="portfolio-grid">
+                    <!-- Card 1 -->
+                    <div class="portfolio-card scroll-anim animate-fade-in" data-category="yol">
+                        <!-- Yol yapım makinesi / asfalt serme -->
+                        <img src="card1_road_ordu.jpg" alt="Ordu Mesudiye Yol İnşaatı" class="portfolio-img">
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-details">
+                                <span class="portfolio-category">Yol &amp; Altyapı</span>
+                                <h4 class="portfolio-name">Ordu Mesudiye Yol Yapım İşi</h4>
+                                <p class="portfolio-location">Mesudiye / Ordu</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="portfolio-card scroll-anim animate-fade-in delay-1" data-category="yol">
+                        <!-- Bina / yapı inşaatı -->
+                        <img src="card2_market_building.jpg" alt="Turhal Pazar Yeri Bina Yapım İşi" class="portfolio-img">
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-details">
+                                <span class="portfolio-category">Yapı &amp; İnşaat</span>
+                                <h4 class="portfolio-name">Turhal Pazar Yeri Bina Yapım İşi</h4>
+                                <p class="portfolio-location">Turhal / Tokat</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="portfolio-card scroll-anim animate-fade-in delay-2" data-category="drone">
+                        <!-- Otoyol havadan görünüm / drone -->
+                        <img src="card3_drone_highway.jpg" alt="Otoyol Ağında Drone ile Ölçüm" class="portfolio-img">
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-details">
+                                <span class="portfolio-category">Drone Ölçüm</span>
+                                <h4 class="portfolio-name">Otoyol Ağında İHA ile Ölçüm İşi</h4>
+                                <p class="portfolio-location">Türkiye</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="portfolio-card scroll-anim animate-fade-in" data-category="harita">
+                        <!-- GPS / harita ölçüm ekipmanı -->
+                        <img src="card4_gps_survey.jpg" alt="Niksar Şube Şefliği Harita İşi" class="portfolio-img">
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-details">
+                                <span class="portfolio-category">Harita &amp; İmar</span>
+                                <h4 class="portfolio-name">Niksar Şube Şefliği Harita &amp; Ölçüm İşi</h4>
+                                <p class="portfolio-location">Niksar / Tokat</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 5 — devam eden iş -->
+                    <div class="portfolio-card scroll-anim animate-fade-in delay-1" data-category="yol">
+                        <!-- Dağlık arazi / dağ yolu inşaatı (Otlukbeli geçidi) -->
+                        <img src="card5_mountain_road.jpg" alt="Erzincan Otlukbeli Bayburt Bağlantı Yolu" class="portfolio-img">
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-details">
+                                <span class="portfolio-category" style="background:rgba(255,160,0,0.85);">Devam Ediyor</span>
+                                <h4 class="portfolio-name">Erzincan Otlukbeli – Bayburt Bağlantı Yolu</h4>
+                                <p class="portfolio-location">Erzincan – Bayburt</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="portfolio-card scroll-anim animate-fade-in delay-2" data-category="drone">
+                        <!-- Drone fotogrametri / hava fotoğrafı arazi -->
+                        <img src="card6_photogrammetry.jpg" alt="Drone Fotogrametrik Ölçüm" class="portfolio-img">
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-details">
+                                <span class="portfolio-category">Drone Ölçüm</span>
+                                <h4 class="portfolio-name">Fotogrametrik Arazi Tarama &amp; 3D Modelleme</h4>
+                                <p class="portfolio-location">Türkiye</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-info-note scroll-anim animate-slide-up">
+                    <p>* Web sitemizde yalnızca <strong>öne çıkan referans projelerimize</strong> yer verilmiştir. 2006 yılından bu yana başarıyla tamamladığımız 20'den fazla yol, altyapı ve harita mühendisliği projelerimizin tam listesi ve resmi iş bitirme belgelerimiz (referans sicil kayıtları) için bizimle iletişime geçebilirsiniz.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interaktif Before/After Surveying Visualizer -->
+        <section class="visualizer-section" id="visualizer">
+            <div class="container">
+                <div class="visualizer-grid">
+                    <div class="visualizer-info scroll-anim animate-slide-up">
+                        <div class="section-header">
+                            <span class="section-subtitle">ÖLÇÜMDEN YOL YAPIMINA</span>
+                            <h2 class="section-title">Entegrasyon <span class="gradient-text">Sürecimiz</span></h2>
+                        </div>
+                        <p class="visualizer-lead">Hassas harita ölçümü ve İHA taramalarıyla başlayan projelerimizi, sıfır sapmayla kusursuz otoyol ve altyapı projelerine dönüştürüyoruz.</p>
+                        <p class="visualizer-text">Arazinin koordinatlarının İnsansız Hava Araçları (İHA) yardımıyla sayısal ortofoto altlıklara dökülmesinden, otoyolun aks aplikasyonuna ve asfalt serim işlemlerine kadar olan tüm süreçleri kendi bünyemizdeki Harita Mühendisleri ve altyapı şantiye kadromuzla yönetiyoruz.</p>
+                        
+                        <div class="visualizer-steps">
+                            <div class="visualizer-step-item">
+                                <div class="step-num">1</div>
+                                <div class="step-content">
+                                    <strong>GPS & İHA Destekli Ölçüm</strong>
+                                    <p>Arazi sınırlarının RTK GPS ile tespiti, ardından İHA insansız hava araçlarıyla fotogrametrik nokta bulutu ve sayısal arazi modelinin çıkarılması.</p>
+                                </div>
+                            </div>
+                            <div class="visualizer-step-item">
+                                <div class="step-num">2</div>
+                                <div class="step-content">
+                                    <strong>Yol Projelendirme & Kazı Planı</strong>
+                                    <p>Elde edilen milimetrik yükseklik eğrileri üzerinde yol kırmızı kot projelerinin hazırlanması ve kübaj (hafriyat hacim) hesaplarının yapılması.</p>
+                                </div>
+                            </div>
+                            <div class="visualizer-step-item">
+                                <div class="step-num">3</div>
+                                <div class="step-content">
+                                    <strong>Aplikasyon & Asfaltlama</strong>
+                                    <p>Yol akslarının total station ile sahaya aplikasyonu, altyapı dolguları, mekanik serim ve son aşamada asfalt kaplama işlerinin tamamlanması.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Before/After Slider Showcasing Survey vs Finished structure -->
+                    <div class="ba-visualizer scroll-anim animate-fade-in">
+                        <h4 class="ba-title">Arazi Ölçümünden Bitmiş Otoyola Geçiş (Simülasyon)</h4>
+                        <div class="ba-slider-container" id="ba-slider-container">
+                            <!-- After: Finished road -->
+                            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80" alt="Bitmiş Otoyol Altyapısı" class="ba-image-after">
+                            
+                            <!-- Before: Surveying / Raw plot -->
+                            <div class="ba-image-before-wrapper" id="ba-before-wrapper">
+                                <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80" alt="Arazi Ölçüm Safhası" class="ba-image-before">
+                            </div>
+                            
+                            <!-- Handle -->
+                            <div class="ba-slider-handle" id="ba-handle">
+                                <div class="handle-line"></div>
+                                <div class="handle-button" aria-label="Kaydırıcıyı Hareket Ettir">
+                                    <!-- Left/Right arrows -->
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width: 10px; height: 10px; margin-right:-2px">
+                                        <polyline points="15 18 9 12 15 6"></polyline>
+                                    </svg>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width: 10px; height: 10px">
+                                        <polyline points="9 18 15 12 9 6"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="handle-line"></div>
+                            </div>
+                            
+                            <span class="ba-label before-label">Ölçüm Aşaması</span>
+                            <span class="ba-label after-label">Bitmiş Yol</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section" id="contact">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-info-col scroll-anim animate-slide-up">
+                        <div class="section-header">
+                            <span class="section-subtitle">MÜŞTERİ HİZMETLERİ</span>
+                            <h2 class="section-title">Bizimle İletişime <span class="gradient-text">Geçin</span></h2>
+                        </div>
+                        <p class="contact-lead">Kamu ve devlet ihaleleri, belediye altyapı projeleri, yol/altyapı taahhütleri ve harita/imar işleriniz için bizimle iletişime geçebilirsiniz.</p>
+                        
+                        <div class="contact-details-list">
+                            <div class="contact-detail-item">
+                                <div class="contact-detail-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                    </svg>
+                                </div>
+                                <div class="contact-detail-text">
+                                    <span>İrtibat Telefonu</span>
+                                    <a href="tel:+903124916604">0312 491 66 04</a>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-detail-item">
+                                <div class="contact-detail-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                        <polyline points="22,6 12,13 2,6"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="contact-detail-text">
+                                    <span>E-posta Adresimiz</span>
+                                    <a href="mailto:info@sfkcinsaat.com">info@sfkcinsaat.com</a>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-detail-item">
+                                <div class="contact-detail-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                </div>
+                                <div class="contact-detail-text">
+                                    <span>Merkez Ofis Adresi</span>
+                                    <address>İlkbahar Mah. 590 Sok. 3 Oran, Çankaya, Ankara</address>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form-col scroll-anim animate-fade-in">
+                        <div class="contact-form-card">
+                            <form id="contact-form" novalidate>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <input type="text" id="form-name" required placeholder=" ">
+                                        <label for="form-name">Adınız Soyadınız *</label>
+                                        <span class="error-msg">Lütfen adınızı yazın.</span>
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="text" id="form-company" placeholder=" ">
+                                        <label for="form-company">Kurum / Şirket Adı</label>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <input type="email" id="form-email" required placeholder=" ">
+                                        <label for="form-email">E-posta Adresiniz *</label>
+                                        <span class="error-msg">Lütfen geçerli bir e-posta girin.</span>
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="tel" id="form-tel" placeholder=" ">
+                                        <label for="form-tel">İletişim Numarası</label>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <select id="form-subject" required>
+                                        <option value="" disabled selected hidden></option>
+                                        <option value="harita">Harita Mühendisliği / İmar Ölçümü</option>
+                                        <option value="insaat">Yol Yapımı / Altyapı Taahhüt</option>
+                                        <option value="other">Diğer Sorular</option>
+                                    </select>
+                                    <label for="form-subject" class="select-label">Talep Alanı *</label>
+                                    <span class="error-msg">Lütfen bir alan seçin.</span>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <textarea id="form-message" rows="4" required placeholder=" "></textarea>
+                                    <label for="form-message">Proje Talebiniz / Sorunuz *</label>
+                                    <span class="error-msg">Lütfen mesajınızı girin (en az 10 karakter).</span>
+                                </div>
+                                
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="form-kvkk" required>
+                                    <label for="form-kvkk"><a href="#">KVKK Açık Rıza Metni</a>'ni okudum ve onaylıyorum. *</label>
+                                    <span class="error-msg">Devam etmek için onay vermelisiniz.</span>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary btn-block">
+                                    <span>Mesajı Gönder</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width: 14px; height: 14px; margin-left: 8px">
+                                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                    </svg>
+                                </button>
+                                
+                                <div class="form-response" id="form-status"></div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-top">
+            <div class="container footer-grid">
+                <div class="footer-brand-col">
+                    <a href="#" class="logo-link">
+                        <img src="sfkc_logo_transparent.png" alt="SFKC İnşaat Harita Logo" class="logo-img">
+                    </a>
+                    <p class="footer-tagline"><strong>SFKC İNŞAAT HARİTA SAN. VE TİC.LTD.ŞTİ.</strong> bünyesinde imar tescillerinden modern taahhüt inşalarına kadar tüm teknik mühendislik süreçlerini titizlikle uyguluyoruz.</p>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/company/sfkc-inşaat" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"></svg></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links-col">
+                    <h3>Hizmetlerimiz</h3>
+                    <ul class="footer-links">
+                        <li><a href="#services">Yol &amp; Altyapı İnşaatı</a></li>
+                        <li><a href="#services">İmar Uygulamaları</a></li>
+                        <li><a href="#services">Plankote Ölçümü</a></li>
+                        <li><a href="#services">Yol & Altyapı Projeleri</a></li>
+                        <li><a href="#services">İHA Fotogrametri</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links-col">
+                    <h3>Kurumsal</h3>
+                    <ul class="footer-links">
+                        <li><a href="#about">Şirket Profili</a></li>
+                        <li><a href="#">Kalite Belgelerimiz</a></li>
+                        <li><a href="#">İş Sağlığı ve Güvenliği</a></li>
+                        <li><a href="#contact">Ofis Lokasyonlarımız</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links-col">
+                    <h3>İletişim</h3>
+                    <ul class="footer-links">
+                        <li><a href="#contact">Proje Teklifi İste</a></li>
+                        <li><a href="tel:+903124916604">0312 491 66 04</a></li>
+                        <li><a href="mailto:info@sfkcinsaat.com">info@sfkcinsaat.com</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container footer-bottom-container">
+                <p class="copyright">&copy; 2026 SFKC İNŞAAT HARİTA SAN. VE TİC.LTD.ŞTİ. Tüm Hakları Saklıdır.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Kullanım Şartları</a>
+                    <a href="#">Gizlilik Politikası</a>
+                    <a href="#">Çerez Tercihleri</a>
+                    <a href="#">KVKK Aydınlatma Metni</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic (Performance Optimized Embedded Script) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Force light mode by default
+            document.body.className = 'light-theme';
+            initNavbarScroll();
+            initMobileMenu();
+            initHeroSlider();
+            initStatsCounter();
+            initScrollAnimations();
+            initBeforeAfterSlider();
+            initContactForm();
+        });
+
+        /* 2. Shrinking Header on Scroll */
+        function initNavbarScroll() {
+            const header = document.getElementById('main-header');
+            const handleScroll = () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            };
+            handleScroll();
+            window.addEventListener('scroll', handleScroll, { passive: true });
+        }
+
+        /* 3. Mobile Menu Drawer */
+        function initMobileMenu() {
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const drawer = document.getElementById('mobile-drawer');
+            const links = document.querySelectorAll('.mobile-nav-link');
+            
+            const toggle = () => {
+                const open = menuBtn.classList.toggle('open');
+                menuBtn.setAttribute('aria-expanded', open);
+                drawer.classList.toggle('open', open);
+                document.body.style.overflow = open ? 'hidden' : '';
+            };
+            
+            menuBtn.addEventListener('click', toggle);
+            links.forEach(l => l.addEventListener('click', () => {
+                if (drawer.classList.contains('open')) toggle();
+            }));
+            
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 992 && drawer.classList.contains('open')) toggle();
+            });
+        }
+
+        /* 4. Hero Slideshow Auto & Manual */
+        function initHeroSlider() {
+            const slides = document.querySelectorAll('.hero-slide');
+            const dots = document.querySelectorAll('.hero-dot');
+            const prev = document.getElementById('hero-prev');
+            const next = document.getElementById('hero-next');
+            
+            let cur = 0;
+            let timer;
+            
+            const show = (idx) => {
+                slides.forEach(s => s.classList.remove('active'));
+                dots.forEach(d => d.classList.remove('active'));
+                cur = (idx + slides.length) % slides.length;
+                slides[cur].classList.add('active');
+                dots[cur].classList.add('active');
+            };
+            
+            const start = () => {
+                stop();
+                timer = setInterval(() => show(cur + 1), 6000);
+            };
+            
+            const stop = () => { if (timer) clearInterval(timer); };
+            
+            if (prev) prev.addEventListener('click', () => { show(cur - 1); start(); });
+            if (next) next.addEventListener('click', () => { show(cur + 1); start(); });
+            dots.forEach(d => d.addEventListener('click', (e) => {
+                show(parseInt(e.target.getAttribute('data-index')));
+                start();
+            }));
+            
+            start();
+        }
+
+        /* 5. Dynamic Stats Counter */
+        function initStatsCounter() {
+            const sect = document.getElementById('stats');
+            const nums = document.querySelectorAll('.stat-number');
+            let triggered = false;
+            
+            const run = () => {
+                nums.forEach(n => {
+                    const targ = parseInt(n.getAttribute('data-target'));
+                    const duration = 2000;
+                    const start = performance.now();
+                    
+                    const step = (now) => {
+                        const elapsed = now - start;
+                        const progress = Math.min(elapsed / duration, 1);
+                        const ease = 1 - Math.pow(1 - progress, 3);
+                        n.textContent = Math.floor(ease * targ);
+                        if (progress < 1) {
+                            requestAnimationFrame(step);
+                        } else {
+                            n.textContent = targ;
+                        }
+                    };
+                    requestAnimationFrame(step);
+                });
+            };
+            
+            if (sect) {
+                const obs = new IntersectionObserver((entries) => {
+                    if (entries[0].isIntersecting && !triggered) {
+                        triggered = true;
+                        run();
+                        obs.unobserve(sect);
+                    }
+                }, { threshold: 0.2 });
+                obs.observe(sect);
+            }
+        }
+
+        /* 6. Scroll Entry Reveal Animations */
+        function initScrollAnimations() {
+            const els = document.querySelectorAll('.scroll-anim');
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        e.target.classList.add('reveal');
+                        obs.unobserve(e.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+            els.forEach(el => obs.observe(el));
+        }
+
+        /* 7. Interactive Before/After Geodesic Slider */
+        function initBeforeAfterSlider() {
+            const container = document.getElementById('ba-slider-container');
+            const beforeWrap = document.getElementById('ba-before-wrapper');
+            const beforeImg = beforeWrap ? beforeWrap.querySelector('.ba-image-before') : null;
+            const handle = document.getElementById('ba-handle');
+            
+            if (!container || !beforeWrap || !beforeImg || !handle) return;
+            
+            let active = false;
+            
+            const syncWidth = () => {
+                beforeImg.style.width = `${container.getBoundingClientRect().width}px`;
+            };
+            syncWidth();
+            window.addEventListener('resize', syncWidth);
+            
+            const move = (clientX) => {
+                const rect = container.getBoundingClientRect();
+                const x = clientX - rect.left;
+                let pct = (x / rect.width) * 100;
+                pct = Math.max(0, Math.min(100, pct));
+                
+                beforeWrap.style.width = `${pct}%`;
+                handle.style.left = `${pct}%`;
+            };
+            
+            const start = () => { active = true; container.classList.add('dragging'); };
+            const stop = () => { active = false; container.classList.remove('dragging'); };
+            
+            handle.addEventListener('mousedown', start);
+            window.addEventListener('mouseup', stop);
+            window.addEventListener('mousemove', (e) => { if (active) move(e.clientX); });
+            
+            handle.addEventListener('touchstart', start, { passive: true });
+            window.addEventListener('touchend', stop);
+            window.addEventListener('touchmove', (e) => {
+                if (active && e.touches.length > 0) move(e.touches[0].clientX);
+            }, { passive: true });
+        }
+
+        /* 8. Portfolio Filters & Form Validation */
+        function initContactForm() {
+            const grid = document.getElementById('portfolio-grid');
+            const controls = document.getElementById('filter-controls');
+            
+            if (controls && grid) {
+                const btns = controls.querySelectorAll('.filter-btn');
+                const cards = grid.querySelectorAll('.portfolio-card');
+                
+                btns.forEach(b => b.addEventListener('click', () => {
+                    btns.forEach(btn => btn.classList.remove('active'));
+                    b.classList.add('active');
+                    const filter = b.getAttribute('data-filter');
+                    
+                    cards.forEach(c => {
+                        const cat = c.getAttribute('data-category');
+                        if (filter === 'all' || cat === filter) {
+                            c.classList.remove('hide');
+                        } else {
+                            c.classList.add('hide');
+                        }
+                    });
+                }));
+            }
+            
+            const form = document.getElementById('contact-form');
+            const status = document.getElementById('form-status');
+            if (!form) return;
+            
+            const validate = (el) => {
+                const gp = el.closest('.form-group') || el.closest('.checkbox-group');
+                let valid = true;
+                
+                if (el.required) {
+                    if (el.type === 'checkbox') {
+                        valid = el.checked;
+                    } else if (el.tagName === 'SELECT') {
+                        valid = el.value !== '';
+                    } else {
+                        valid = el.value.trim() !== '';
+                    }
+                }
+                
+                if (valid && el.type === 'email' && el.value.trim() !== '') {
+                    valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
+                }
+                
+                if (valid && el.id === 'form-message' && el.value.trim() !== '') {
+                    valid = el.value.trim().length >= 10;
+                }
+                
+                if (!valid) gp.classList.add('has-error');
+                else gp.classList.remove('has-error');
+                return valid;
+            };
+            
+            const fields = form.querySelectorAll('input, select, textarea');
+            fields.forEach(f => {
+                f.addEventListener('blur', () => validate(f));
+                f.addEventListener('input', () => {
+                    f.closest('.form-group')?.classList.remove('has-error');
+                    f.closest('.checkbox-group')?.classList.remove('has-error');
+                });
+            });
+            
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let ok = true;
+                fields.forEach(f => { if (!validate(f)) ok = false; });
+                
+                if (!ok) {
+                    status.className = 'form-response error';
+                    status.textContent = 'Lütfen gerekli (*) tüm alanları doldurun.';
+                    return;
+                }
+                
+                const btn = form.querySelector('button[type="submit"]');
+                const origText = btn.innerHTML;
+                btn.disabled = true;
+                btn.innerHTML = '<span>Gönderiliyor...</span>';
+                
+                setTimeout(() => {
+                    status.className = 'form-response success';
+                    status.textContent = 'Talebiniz başarıyla alındı. En kısa sürede iletişime geçeceğiz.';
+                    form.reset();
+                    btn.disabled = false;
+                    btn.innerHTML = origText;
+                    
+                    setTimeout(() => { status.style.display = 'none'; }, 5000);
+                }, 1500);
+            });
+        }
+    </script>
+</body>
+</html>
