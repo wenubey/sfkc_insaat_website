@@ -323,7 +323,7 @@ export default function HakkimizdaPage() {
                 </div>
               </div>
             </div>
-            <div className="scroll-anim delay-1">
+            <div className="scroll-anim delay-1 contact-map">
               <iframe
                 title="SFKC İnşaat Harita — Ofis Konumu (Çankaya, Ankara)"
                 src={`https://www.google.com/maps?q=${encodeURIComponent(
