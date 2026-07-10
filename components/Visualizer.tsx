@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 const STEPS = [
   {
@@ -18,28 +18,46 @@ const STEPS = [
 ];
 
 export default function Visualizer() {
-  const [pct, setPct] = useState(50);
-  const [containerWidth, setContainerWidth] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
+  const beforeWrapRef = useRef<HTMLDivElement>(null);
+  const beforeImgRef = useRef<HTMLImageElement>(null);
+  const handleRef = useRef<HTMLDivElement>(null);
   const active = useRef(false);
+  const raf = useRef<number | null>(null);
+  const lastX = useRef(0);
 
+  // Sürükleme boyunca DOM'u doğrudan güncelle (React re-render'ı yok = akıcı).
+  const apply = () => {
+    const el = containerRef.current;
+    if (!el || !beforeWrapRef.current || !handleRef.current) return;
+    const rect = el.getBoundingClientRect();
+    const pct = Math.max(
+      0,
+      Math.min(100, ((lastX.current - rect.left) / rect.width) * 100)
+    );
+    beforeWrapRef.current.style.width = `${pct}%`;
+    handleRef.current.style.left = `${pct}%`;
+  };
+
+  const move = (clientX: number) => {
+    lastX.current = clientX;
+    if (raf.current != null) return; // kareye bir kez güncelle
+    raf.current = requestAnimationFrame(() => {
+      raf.current = null;
+      apply();
+    });
+  };
+
+  // Before görselini konteyner genişliğine sabitle (sıkışmasın).
   useEffect(() => {
     const sync = () => {
-      if (containerRef.current) {
-        setContainerWidth(containerRef.current.getBoundingClientRect().width);
+      if (containerRef.current && beforeImgRef.current) {
+        beforeImgRef.current.style.width = `${containerRef.current.getBoundingClientRect().width}px`;
       }
     };
     sync();
     window.addEventListener("resize", sync);
     return () => window.removeEventListener("resize", sync);
-  }, []);
-
-  const move = useCallback((clientX: number) => {
-    const el = containerRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const next = ((clientX - rect.left) / rect.width) * 100;
-    setPct(Math.max(0, Math.min(100, next)));
   }, []);
 
   useEffect(() => {
@@ -51,6 +69,7 @@ export default function Visualizer() {
     };
     const stop = () => {
       active.current = false;
+      containerRef.current?.classList.remove("dragging");
     };
     window.addEventListener("mousemove", onMouseMove);
     window.addEventListener("mouseup", stop);
@@ -61,11 +80,13 @@ export default function Visualizer() {
       window.removeEventListener("mouseup", stop);
       window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("touchend", stop);
+      if (raf.current != null) cancelAnimationFrame(raf.current);
     };
-  }, [move]);
+  }, []);
 
   const start = () => {
     active.current = true;
+    containerRef.current?.classList.add("dragging");
   };
 
   return (
@@ -115,23 +136,22 @@ export default function Visualizer() {
                 src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80"
                 alt="Bitmiş Otoyol Altyapısı"
                 className="ba-image-after"
+                loading="lazy"
               />
-              <div
-                className="ba-image-before-wrapper"
-                style={{ width: `${pct}%` }}
-              >
+              <div className="ba-image-before-wrapper" ref={beforeWrapRef}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
+                  ref={beforeImgRef}
                   src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80"
                   alt="Arazi Ölçüm Safhası"
                   className="ba-image-before"
-                  style={{ width: containerWidth || "100%" }}
+                  loading="lazy"
                 />
               </div>
 
               <div
                 className="ba-slider-handle"
-                style={{ left: `${pct}%` }}
+                ref={handleRef}
                 onMouseDown={start}
                 onTouchStart={start}
               >

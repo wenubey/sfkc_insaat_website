@@ -2,15 +2,20 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image, { type StaticImageData } from "next/image";
+import heroLocal from "@/public/hero_road_construction_site.jpg";
 
-const SLIDES = [
-  "/hero_road_construction_site.jpg",
+const SLIDES: (StaticImageData | string)[] = [
+  heroLocal,
   "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1920&q=85",
   "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1920&q=85",
 ];
 
 export default function Hero() {
   const [current, setCurrent] = useState(0);
+  // Non-critical slides are only rendered after the first paint so they don't
+  // compete with the LCP image for bandwidth on mobile.
+  const [mounted, setMounted] = useState(false);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const start = useCallback(() => {
@@ -22,6 +27,7 @@ export default function Hero() {
   }, []);
 
   useEffect(() => {
+    setMounted(true);
     start();
     return () => {
       if (timer.current) clearInterval(timer.current);
@@ -36,13 +42,26 @@ export default function Hero() {
   return (
     <section className="hero-section" id="hero">
       <div className="hero-slides">
-        {SLIDES.map((src, i) => (
-          <div
-            key={src}
-            className={`hero-slide${i === current ? " active" : ""}`}
-            style={{ backgroundImage: `url('${src}')` }}
-          />
-        ))}
+        {SLIDES.map((src, i) => {
+          // Defer non-critical slides until after mount to protect the LCP.
+          if (i > 0 && !mounted) return null;
+          return (
+            <div
+              key={i}
+              className={`hero-slide${i === current ? " active" : ""}`}
+            >
+              <Image
+                src={src}
+                alt=""
+                fill
+                priority={i === 0}
+                sizes="100vw"
+                quality={70}
+                style={{ objectFit: "cover", objectPosition: "center" }}
+              />
+            </div>
+          );
+        })}
       </div>
 
       <div className="hero-overlay" />
@@ -95,9 +114,9 @@ export default function Hero() {
       </div>
 
       <div className="hero-dots">
-        {SLIDES.map((src, i) => (
+        {SLIDES.map((_, i) => (
           <button
-            key={src}
+            key={i}
             className={`hero-dot${i === current ? " active" : ""}`}
             aria-label={`${i + 1}. Slayt`}
             onClick={() => go(i)}

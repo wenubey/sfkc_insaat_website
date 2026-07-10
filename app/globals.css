@@ -987,6 +987,13 @@ img {
     z-index: 20;
     overflow: hidden;
     transition: width 0.05s ease-out;
+    will-change: width;
+}
+
+/* Sürükleme sırasında geçişi kapat → anlık, akıcı takip */
+.ba-slider-container.dragging .ba-image-before-wrapper,
+.ba-slider-container.dragging .ba-slider-handle {
+    transition: none;
 }
 
 .ba-image-before {
