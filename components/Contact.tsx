@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { sendContact } from "@/app/actions/send-contact";
 
 type Status = { type: "success" | "error"; message: string } | null;
 
@@ -9,13 +10,15 @@ export default function Contact() {
   const [status, setStatus] = useState<Status>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
 
     const name = (data.get("name") as string)?.trim();
+    const company = (data.get("company") as string)?.trim();
     const email = (data.get("email") as string)?.trim();
+    const phone = (data.get("phone") as string)?.trim();
     const subject = data.get("subject") as string;
     const message = (data.get("message") as string)?.trim();
     const kvkk = data.get("kvkk") === "on";
@@ -38,18 +41,33 @@ export default function Contact() {
       return;
     }
 
-    // TODO: gerçek gönderim (Server Action / route handler / e-posta servisi) buraya bağlanacak.
     setSubmitting(true);
     setStatus(null);
-    setTimeout(() => {
+
+    const result = await sendContact({
+      name,
+      company,
+      email,
+      phone,
+      subject,
+      message,
+      kvkk,
+    });
+
+    if (result.ok) {
       setStatus({
         type: "success",
         message:
           "Talebiniz başarıyla alındı. En kısa sürede iletişime geçeceğiz.",
       });
       form.reset();
-      setSubmitting(false);
-    }, 1200);
+    } else {
+      setStatus({
+        type: "error",
+        message: result.error ?? "Mesaj gönderilemedi. Lütfen tekrar deneyin.",
+      });
+    }
+    setSubmitting(false);
   };
 
   const clearError = (field: string) =>
