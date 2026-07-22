@@ -323,7 +323,7 @@ export default function HakkimizdaPage() {
                 </div>
               </div>
             </div>
-            <div className="scroll-anim delay-1 contact-map">
+            <div id="konum" className="scroll-anim delay-1 contact-map">
               <iframe
                 title="SFKC İnşaat Harita — Ofis Konumu (Çankaya, Ankara)"
                 src={`https://www.google.com/maps?q=${encodeURIComponent(
@@ -342,30 +342,6 @@ export default function HakkimizdaPage() {
                 allowFullScreen
               />
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA BANNER */}
-      <section className="cta-banner">
-        <div className="container">
-          <div className="cta-inner">
-            <div>
-              <h2 className="cta-title">
-                Projeniz için teklif almak ister misiniz?
-              </h2>
-              <p className="cta-sub">
-                Yol, harita veya drone ölçüm ihtiyaçlarınız için hemen iletişime
-                geçin.
-              </p>
-            </div>
-            <Link href="/#contact" className="btn-white">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5}>
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                <polyline points="22,6 12,13 2,6" />
-              </svg>
-              Bize Yazın
-            </Link>
           </div>
         </div>
       </section>

@@ -17,9 +17,10 @@ export default function Footer() {
               />
             </Link>
             <p className="footer-tagline">
-              <strong>SFKC İNŞAAT HARİTA SAN. VE TİC.LTD.ŞTİ.</strong>{" "}
-              bünyesinde imar tescillerinden modern taahhüt inşalarına kadar tüm
-              teknik mühendislik süreçlerini titizlikle uyguluyoruz.
+              SFKC İnşaat Harita; otoyol ve karayolu taahhüt projelerinde,
+              modern harita mühendisliği ve İHA/drone destekli yüksek
+              hassasiyetli ölçüm teknolojileriyle, uzman kadromuzla geleceğin
+              yollarını inşa ediyor.
             </p>
             <div className="social-links">
               <a
@@ -39,9 +40,6 @@ export default function Footer() {
             <h3>Hizmetlerimiz</h3>
             <ul className="footer-links">
               <li><Link href="/#services">Yol &amp; Altyapı İnşaatı</Link></li>
-              <li><Link href="/#services">İmar Uygulamaları</Link></li>
-              <li><Link href="/#services">Plankote Ölçümü</Link></li>
-              <li><Link href="/#services">Yol &amp; Altyapı Projeleri</Link></li>
               <li><Link href="/#services">İHA Fotogrametri</Link></li>
             </ul>
           </div>
@@ -49,17 +47,15 @@ export default function Footer() {
           <div className="footer-links-col">
             <h3>Kurumsal</h3>
             <ul className="footer-links">
-              <li><Link href="/#about">Şirket Profili</Link></li>
+              <li><Link href="/hakkimizda">Şirket Profili</Link></li>
               <li><Link href="/hakkimizda">Kalite Belgelerimiz</Link></li>
-              <li><Link href="/hakkimizda">İş Sağlığı ve Güvenliği</Link></li>
-              <li><Link href="/#contact">Ofis Lokasyonlarımız</Link></li>
+              <li><Link href="/hakkimizda#iletisim">Ofis Lokasyonumuz</Link></li>
             </ul>
           </div>
 
           <div className="footer-links-col">
             <h3>İletişim</h3>
             <ul className="footer-links">
-              <li><Link href="/#contact">Proje Teklifi İste</Link></li>
               <li><a href="tel:+903124916604">0312 491 66 04</a></li>
               <li><a href="mailto:info@sfkcinsaat.com">info@sfkcinsaat.com</a></li>
             </ul>

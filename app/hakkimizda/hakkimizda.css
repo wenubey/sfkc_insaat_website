@@ -1,6 +1,13 @@
 /* Hakkımızda sayfasına özel stiller — hepsi .about-page altında kapsüllenmiştir
    (ana sayfadaki globals.css ile çakışmayı önlemek için). */
 
+html { scroll-behavior: smooth; }
+
+/* #iletisim anchor'a atlandığında "Bize Ulaşın" bloğu ekranda ortaya yakın konumlansın */
+.about-page #iletisim {
+    scroll-margin-top: calc(50vh - 260px);
+}
+
 .about-page .gradient-text {
     background: var(--gradient-navy);
     -webkit-background-clip: text;

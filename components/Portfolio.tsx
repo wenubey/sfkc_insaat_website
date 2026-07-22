@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image, { type StaticImageData } from "next/image";
+import Link from "next/link";
 import card1 from "@/public/card1_road_ordu.jpg";
 import card2 from "@/public/card2_market_building.jpg";
 import card3 from "@/public/card3_drone_highway.jpg";
@@ -85,7 +86,7 @@ const PROJECTS: Project[] = [
   },
 ];
 
-export default function Portfolio() {
+export default function Portfolio({ showAllProjectsLink = false }: { showAllProjectsLink?: boolean } = {}) {
   const [filter, setFilter] = useState<Filter>("all");
   // reveal state is React-managed so it survives re-renders when filtering
   // (a re-render would otherwise reset the class added imperatively by ScrollReveal).
@@ -120,6 +121,18 @@ export default function Portfolio() {
               Tamamlanan <span className="gradient-text">Projelerimiz</span>
             </h2>
           </div>
+          {showAllProjectsLink && (
+            <Link href="/projelerimiz" className="all-projects-btn">
+              Tüm Projelerimiz
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5}>
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </Link>
+          )}
+        </div>
+
+        <div className={`filter-controls-row scroll-anim animate-fade-in${rv}`}>
           <div className="filter-controls">
             {FILTERS.map((f) => (
               <button
@@ -165,16 +178,6 @@ export default function Portfolio() {
           })}
         </div>
 
-        <div className={`portfolio-info-note scroll-anim animate-slide-up${rv}`}>
-          <p>
-            * Web sitemizde yalnızca{" "}
-            <strong>öne çıkan referans projelerimize</strong> yer verilmiştir.
-            2006 yılından bu yana başarıyla tamamladığımız 20&apos;den fazla
-            yol, altyapı ve harita mühendisliği projelerimizin tam listesi ve
-            resmi iş bitirme belgelerimiz (referans sicil kayıtları) için
-            bizimle iletişime geçebilirsiniz.
-          </p>
-        </div>
       </div>
     </section>
   );

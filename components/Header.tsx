@@ -8,8 +8,7 @@ import logo from "@/public/sfkc_logo_transparent.png";
 const NAV_LINKS = [
   { href: "/#about", label: "Kurumsal" },
   { href: "/#services", label: "Hizmetlerimiz" },
-  { href: "/#portfolio", label: "Projelerimiz" },
-  { href: "/#visualizer", label: "Ölçüm & Uygulama" },
+  { href: "/projelerimiz", label: "Projelerimiz" },
   { href: "/hakkimizda", label: "Hakkımızda" },
   { href: "/#contact", label: "İletişim" },
 ];

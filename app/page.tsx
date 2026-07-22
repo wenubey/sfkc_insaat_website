@@ -18,7 +18,7 @@ export default function Home() {
         <Stats />
         <About />
         <Services />
-        <Portfolio />
+        <Portfolio showAllProjectsLink />
         <Visualizer />
         <Contact />
       </main>

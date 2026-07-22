@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image, { type StaticImageData } from "next/image";
-import heroLocal from "@/public/hero_road_construction_site.jpg";
+import heroLocal from "@/public/card1_road_ordu.jpg";
 
 const SLIDES: (StaticImageData | string)[] = [
   heroLocal,
@@ -72,14 +72,13 @@ export default function Hero() {
             YOL • ALTYAPI • HARİTA • İNŞAAT
           </span>
           <h1 className="hero-title scroll-anim animate-slide-up">
-            Altyapıda Güç, Ölçümde{" "}
-            <span className="gradient-text">Milimetrik Hassasiyet</span>
+            Türkiye&apos;nin Yollarını{" "}
+            <span className="gradient-text">İnşa Ediyoruz</span>
           </h1>
           <p className="hero-description scroll-anim animate-slide-up delay-1">
-            SFKC İnşaat Harita; otoyol taahhüt projeleri, modern harita
-            mühendisliği ve İHA / drone destekli yüksek hassasiyetli arazi ölçüm
-            teknolojilerinde, uzun süredir birlikte çalıştığımız alanında uzman
-            kadromuzla geleceğin altyapısını inşa ediyor.
+            SFKC İnşaat Harita; otoyol ve karayolu taahhüt projelerinde, modern
+            harita mühendisliği ve İHA/drone destekli yüksek hassasiyetli ölçüm
+            teknolojileriyle, uzman kadromuzla geleceğin yollarını inşa ediyor.
           </p>
           <div className="hero-actions scroll-anim animate-slide-up delay-2">
             <Link href="/#services" className="btn btn-primary">

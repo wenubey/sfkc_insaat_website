@@ -746,7 +746,14 @@ img {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    margin-bottom: 50px;
+    margin-bottom: 30px;
+    gap: 20px;
+}
+
+.filter-controls-row {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
 }
 
 .filter-controls {
@@ -756,6 +763,33 @@ img {
     padding: 4px;
     border-radius: var(--border-radius-sm);
     background-color: var(--bg-primary);
+}
+
+.all-projects-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-heading);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background-color: var(--brand-navy);
+    padding: 11px 18px;
+    border-radius: var(--border-radius-sm);
+    transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+    box-shadow: 0 6px 16px rgba(40, 32, 107, 0.25);
+    white-space: nowrap;
+}
+.all-projects-btn:hover {
+    background-color: var(--accent-color, var(--brand-navy));
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(40, 32, 107, 0.35);
+}
+.all-projects-btn svg {
+    width: 14px;
+    height: 14px;
 }
 
 .filter-btn {
@@ -1060,7 +1094,35 @@ img {
     z-index: 25;
 }
 .before-label { left: 20px; }
-.after-label { right: 20px; }
+.after-label { top: 20px; bottom: auto; right: 20px; }
+
+.ba-location-label {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.55);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 6px 12px;
+    border-radius: var(--border-radius-sm);
+    z-index: 25;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.ba-location-label::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.35);
+}
 
 /* --- 11. CONTACT SECTION & FORMS --- */
 .contact-section {

@@ -133,8 +133,8 @@ export default function Visualizer() {
             <div className="ba-slider-container" ref={containerRef}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80"
-                alt="Bitmiş Otoyol Altyapısı"
+                src="/ba_after.jpeg"
+                alt="Proje Sonrası — Tamamlanan Yol"
                 className="ba-image-after"
                 loading="lazy"
               />
@@ -142,8 +142,8 @@ export default function Visualizer() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   ref={beforeImgRef}
-                  src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80"
-                  alt="Arazi Ölçüm Safhası"
+                  src="/ba_before.jpeg"
+                  alt="Proje Öncesi — Arazi Ölçüm Safhası"
                   className="ba-image-before"
                   loading="lazy"
                 />
@@ -169,6 +169,7 @@ export default function Visualizer() {
 
               <span className="ba-label before-label">Ölçüm Aşaması</span>
               <span className="ba-label after-label">Bitmiş Yol</span>
+              <span className="ba-location-label">Erzincan / Otlukbeli</span>
             </div>
           </div>
         </div>
