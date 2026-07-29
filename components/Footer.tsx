@@ -70,10 +70,7 @@ export default function Footer() {
             Saklıdır.
           </p>
           <div className="footer-bottom-links">
-            <a href="#">Kullanım Şartları</a>
-            <a href="#">Gizlilik Politikası</a>
-            <a href="#">Çerez Tercihleri</a>
-            <a href="#">KVKK Aydınlatma Metni</a>
+            <Link href="/kvkk">KVKK Aydınlatma Metni</Link>
           </div>
         </div>
       </div>

@@ -368,20 +368,53 @@ img {
     height: 100%;
     background-size: cover;
     background-position: center;
+    z-index: 0;
     opacity: 0;
-    z-index: 1;
-    transition: opacity var(--transition-slow) ease-in-out;
-    transform: scale(1.02);
+    transform: translateX(0);
+    will-change: transform, opacity;
 }
 
-.hero-slide.active {
+.hero-slide.is-active {
     opacity: 1;
     z-index: 2;
-    animation: kenBurns 10s forwards ease-out;
+}
+.hero-slide.is-leaving {
+    opacity: 1;
+    z-index: 1;
 }
 
-@keyframes kenBurns {
-    to { transform: scale(1.06); }
+/* Slide-in animations (new active slide) */
+.hero-slide.enter-next { animation: heroSlideEnterFromRight 0.75s cubic-bezier(.5,0,.2,1) forwards; }
+.hero-slide.enter-prev { animation: heroSlideEnterFromLeft 0.75s cubic-bezier(.5,0,.2,1) forwards; }
+
+/* Slide-out animations (leaving slide) */
+.hero-slide.leave-next { animation: heroSlideLeaveToLeft 0.75s cubic-bezier(.5,0,.2,1) forwards; }
+.hero-slide.leave-prev { animation: heroSlideLeaveToRight 0.75s cubic-bezier(.5,0,.2,1) forwards; }
+
+@keyframes heroSlideEnterFromRight {
+    from { transform: translateX(100%); }
+    to   { transform: translateX(0); }
+}
+@keyframes heroSlideEnterFromLeft {
+    from { transform: translateX(-100%); }
+    to   { transform: translateX(0); }
+}
+@keyframes heroSlideLeaveToLeft {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-100%); }
+}
+@keyframes heroSlideLeaveToRight {
+    from { transform: translateX(0); }
+    to   { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-slide.enter-next,
+    .hero-slide.enter-prev,
+    .hero-slide.leave-next,
+    .hero-slide.leave-prev {
+        animation-duration: 0.01s;
+    }
 }
 
 .hero-overlay {
@@ -427,10 +460,12 @@ img {
 
 .hero-description {
     font-size: 1.1rem;
-    color: var(--text-secondary);
+    color: #0f1220;
+    font-weight: 500;
     margin-bottom: 40px;
-    opacity: 0.9;
+    opacity: 1;
     max-width: 620px;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.55);
 }
 
 .hero-actions {
@@ -484,15 +519,31 @@ img {
 }
 
 .hero-dot {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    position: relative;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform var(--transition-fast);
+}
+.hero-dot::before {
+    content: '';
+    display: block;
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background-color: rgba(40, 32, 107, 0.2);
-    cursor: pointer;
+    background-color: rgba(40, 32, 107, 0.35);
     transition: all var(--transition-fast);
 }
-
-.hero-dot.active {
+.hero-dot:hover::before {
+    background-color: rgba(40, 32, 107, 0.6);
+}
+.hero-dot.active::before {
     width: 24px;
     border-radius: 4px;
     background-color: var(--accent-color);
@@ -889,6 +940,25 @@ img {
 }
 
 .portfolio-card:hover .portfolio-img { transform: scale(1.05); }
+
+.portfolio-img-placeholder {
+    width: 100%;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        linear-gradient(135deg, rgba(11, 42, 74, 0.06), rgba(11, 42, 74, 0.14)),
+        repeating-linear-gradient(45deg, rgba(11, 42, 74, 0.04) 0 10px, transparent 10px 20px);
+    color: var(--brand-navy);
+    opacity: 0.9;
+}
+
+.portfolio-img-placeholder svg {
+    width: 56px;
+    height: 56px;
+    opacity: 0.55;
+}
 
 .portfolio-info-note {
     text-align: center;
@@ -1409,9 +1479,10 @@ img {
 .social-links a {
     width: 36px;
     height: 36px;
-    border: 1px solid var(--border-color);
+    background-color: var(--brand-navy);
+    border: 1px solid var(--brand-navy);
     border-radius: 50%;
-    color: var(--text-secondary);
+    color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1419,10 +1490,11 @@ img {
 }
 
 .social-links a:hover {
-    color: var(--accent-color);
-    border-color: var(--accent-color);
-    background-color: rgba(28, 42, 107, 0.05);
+    background-color: var(--accent-color, var(--brand-navy));
+    border-color: var(--accent-color, var(--brand-navy));
+    color: #ffffff;
     transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(40, 32, 107, 0.35);
 }
 
 .social-links svg { width: 15px; height: 15px; }

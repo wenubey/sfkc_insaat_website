@@ -1,25 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
-import card1 from "@/public/card1_road_ordu.jpg";
-import card2 from "@/public/card2_market_building.jpg";
-import card3 from "@/public/card3_drone_highway.jpg";
-import card4 from "@/public/card4_gps_survey.jpg";
-import card5 from "@/public/card5_mountain_road.jpg";
-import card6 from "@/public/card6_photogrammetry.jpg";
 
 type Filter = "all" | "yol" | "harita" | "drone";
 
-type Project = {
-  img: StaticImageData;
+export type PortfolioProject = {
+  id: string;
+  imgUrl: string;
   alt: string;
   category: string;
   name: string;
   location: string;
   tag: Exclude<Filter, "all">;
-  delay?: string;
   ongoing?: boolean;
 };
 
@@ -30,66 +24,16 @@ const FILTERS: { key: Filter; label: string }[] = [
   { key: "drone", label: "Drone Ölçüm" },
 ];
 
-const PROJECTS: Project[] = [
-  {
-    img: card1,
-    alt: "Ordu Mesudiye Yol İnşaatı",
-    category: "Yol & Altyapı",
-    name: "Ordu Mesudiye Yol Yapım İşi",
-    location: "Mesudiye / Ordu",
-    tag: "yol",
-  },
-  {
-    img: card2,
-    alt: "Turhal Pazar Yeri Bina Yapım İşi",
-    category: "Yapı & İnşaat",
-    name: "Turhal Pazar Yeri Bina Yapım İşi",
-    location: "Turhal / Tokat",
-    tag: "yol",
-    delay: "delay-1",
-  },
-  {
-    img: card3,
-    alt: "Otoyol Ağında Drone ile Ölçüm",
-    category: "Drone Ölçüm",
-    name: "Otoyol Ağında İHA ile Ölçüm İşi",
-    location: "Türkiye",
-    tag: "drone",
-    delay: "delay-2",
-  },
-  {
-    img: card4,
-    alt: "Niksar Şube Şefliği Harita İşi",
-    category: "Harita & İmar",
-    name: "Niksar Şube Şefliği Harita & Ölçüm İşi",
-    location: "Niksar / Tokat",
-    tag: "harita",
-  },
-  {
-    img: card5,
-    alt: "Erzincan Otlukbeli Bayburt Bağlantı Yolu",
-    category: "Devam Ediyor",
-    name: "Erzincan Otlukbeli – Bayburt Bağlantı Yolu",
-    location: "Erzincan – Bayburt",
-    tag: "yol",
-    delay: "delay-1",
-    ongoing: true,
-  },
-  {
-    img: card6,
-    alt: "Drone Fotogrametrik Ölçüm",
-    category: "Drone Ölçüm",
-    name: "Fotogrametrik Arazi Tarama & 3D Modelleme",
-    location: "Türkiye",
-    tag: "drone",
-    delay: "delay-2",
-  },
-];
+const DELAY_CYCLE = ["", "delay-1", "delay-2"];
 
-export default function Portfolio({ showAllProjectsLink = false }: { showAllProjectsLink?: boolean } = {}) {
+export default function Portfolio({
+  projects,
+  showAllProjectsLink = false,
+}: {
+  projects: PortfolioProject[];
+  showAllProjectsLink?: boolean;
+}) {
   const [filter, setFilter] = useState<Filter>("all");
-  // reveal state is React-managed so it survives re-renders when filtering
-  // (a re-render would otherwise reset the class added imperatively by ScrollReveal).
   const [revealed, setRevealed] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -147,16 +91,40 @@ export default function Portfolio({ showAllProjectsLink = false }: { showAllProj
         </div>
 
         <div className="portfolio-grid">
-          {PROJECTS.map((p) => {
+          {projects.map((p, i) => {
             const hidden = filter !== "all" && p.tag !== filter;
+            const delay = DELAY_CYCLE[i % DELAY_CYCLE.length];
+            const hasImage = Boolean(p.imgUrl);
+            const isExternal =
+              hasImage &&
+              /^https?:\/\//.test(p.imgUrl) &&
+              !/\.public\.blob\.vercel-storage\.com/.test(p.imgUrl);
             return (
               <div
-                key={p.name}
+                key={p.id}
                 className={`portfolio-card scroll-anim animate-fade-in${
-                  p.delay ? ` ${p.delay}` : ""
+                  delay ? ` ${delay}` : ""
                 }${rv}${hidden ? " hide" : ""}`}
               >
-                <Image src={p.img} alt={p.alt} className="portfolio-img" placeholder="blur" />
+                {hasImage ? (
+                  <Image
+                    src={p.imgUrl}
+                    alt={p.alt}
+                    width={800}
+                    height={600}
+                    className="portfolio-img"
+                    unoptimized={isExternal}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1080px) 50vw, 33vw"
+                  />
+                ) : (
+                  <div className="portfolio-img-placeholder" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M3 21h18" />
+                      <path d="M5 21V8l7-5 7 5v13" />
+                      <path d="M9 21v-6h6v6" />
+                    </svg>
+                  </div>
+                )}
                 <div className="portfolio-overlay">
                   <div className="portfolio-details">
                     <span
@@ -169,7 +137,7 @@ export default function Portfolio({ showAllProjectsLink = false }: { showAllProj
                     >
                       {p.category}
                     </span>
-                    <h4 className="portfolio-name">{p.name}</h4>
+                    <h3 className="portfolio-name">{p.name}</h3>
                     <p className="portfolio-location">{p.location}</p>
                   </div>
                 </div>
@@ -177,7 +145,6 @@ export default function Portfolio({ showAllProjectsLink = false }: { showAllProj
             );
           })}
         </div>
-
       </div>
     </section>
   );

@@ -3,6 +3,10 @@
 
 html { scroll-behavior: smooth; }
 
+.about-page .projects-page-top {
+    padding-top: calc(var(--header-height) + 30px);
+}
+
 /* #iletisim anchor'a atlandığında "Bize Ulaşın" bloğu ekranda ortaya yakın konumlansın */
 .about-page #iletisim {
     scroll-margin-top: calc(50vh - 260px);

@@ -2,6 +2,14 @@
 
 import { useEffect, useRef } from "react";
 
+type SliderProps = {
+  beforeUrl: string;
+  beforeAlt: string;
+  afterUrl: string;
+  afterAlt: string;
+  locationLabel: string;
+};
+
 const STEPS = [
   {
     title: "GPS & İHA Destekli Ölçüm",
@@ -17,7 +25,13 @@ const STEPS = [
   },
 ];
 
-export default function Visualizer() {
+export default function Visualizer({
+  beforeUrl = "/ba_before.jpeg",
+  beforeAlt = "Proje Öncesi — Arazi Ölçüm Safhası",
+  afterUrl = "/ba_after.jpeg",
+  afterAlt = "Proje Sonrası — Tamamlanan Yol",
+  locationLabel = "Erzincan / Otlukbeli",
+}: Partial<SliderProps> = {}) {
   const containerRef = useRef<HTMLDivElement>(null);
   const beforeWrapRef = useRef<HTMLDivElement>(null);
   const beforeImgRef = useRef<HTMLImageElement>(null);
@@ -127,14 +141,14 @@ export default function Visualizer() {
           </div>
 
           <div className="ba-visualizer scroll-anim animate-fade-in">
-            <h4 className="ba-title">
+            <h3 className="ba-title">
               Arazi Ölçümünden Bitmiş Otoyola Geçiş (Simülasyon)
-            </h4>
+            </h3>
             <div className="ba-slider-container" ref={containerRef}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/ba_after.jpeg"
-                alt="Proje Sonrası — Tamamlanan Yol"
+                src={afterUrl}
+                alt={afterAlt}
                 className="ba-image-after"
                 loading="lazy"
               />
@@ -142,8 +156,8 @@ export default function Visualizer() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   ref={beforeImgRef}
-                  src="/ba_before.jpeg"
-                  alt="Proje Öncesi — Arazi Ölçüm Safhası"
+                  src={beforeUrl}
+                  alt={beforeAlt}
                   className="ba-image-before"
                   loading="lazy"
                 />
@@ -152,11 +166,14 @@ export default function Visualizer() {
               <div
                 className="ba-slider-handle"
                 ref={handleRef}
+                role="separator"
+                aria-orientation="vertical"
+                aria-label="Öncesi / Sonrası kaydırıcı"
                 onMouseDown={start}
                 onTouchStart={start}
               >
                 <div className="handle-line" />
-                <div className="handle-button" aria-label="Kaydırıcıyı Hareket Ettir">
+                <div className="handle-button" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} style={{ width: 10, height: 10, marginRight: -2 }}>
                     <polyline points="15 18 9 12 15 6" />
                   </svg>
@@ -169,7 +186,9 @@ export default function Visualizer() {
 
               <span className="ba-label before-label">Ölçüm Aşaması</span>
               <span className="ba-label after-label">Bitmiş Yol</span>
-              <span className="ba-location-label">Erzincan / Otlukbeli</span>
+              {locationLabel && (
+                <span className="ba-location-label">{locationLabel}</span>
+              )}
             </div>
           </div>
         </div>

@@ -2,29 +2,48 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image, { type StaticImageData } from "next/image";
-import heroLocal from "@/public/card1_road_ordu.jpg";
+import Image from "next/image";
 
-const SLIDES: (StaticImageData | string)[] = [
-  heroLocal,
-  "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1920&q=85",
-  "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1920&q=85",
+export type HeroImage = { url: string; alt: string };
+
+const FALLBACK_SLIDES: HeroImage[] = [
+  { url: "/card1_road_ordu.jpg", alt: "Ordu Mesudiye Yolu" },
 ];
 
-export default function Hero() {
+type Direction = "next" | "prev";
+
+export default function Hero({ slides }: { slides?: HeroImage[] }) {
+  const list = slides && slides.length > 0 ? slides : FALLBACK_SLIDES;
   const [current, setCurrent] = useState(0);
-  // Non-critical slides are only rendered after the first paint so they don't
-  // compete with the LCP image for bandwidth on mobile.
+  const [prev, setPrev] = useState<number | null>(null);
+  const [direction, setDirection] = useState<Direction>("next");
   const [mounted, setMounted] = useState(false);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
+  const go = useCallback(
+    (target: number, dir: Direction = "next") => {
+      setCurrent((c) => {
+        if (c === target) return c;
+        setPrev(c);
+        setDirection(dir);
+        return target;
+      });
+    },
+    []
+  );
+
   const start = useCallback(() => {
     if (timer.current) clearInterval(timer.current);
-    timer.current = setInterval(
-      () => setCurrent((c) => (c + 1) % SLIDES.length),
-      6000
-    );
-  }, []);
+    if (list.length <= 1) return;
+    timer.current = setInterval(() => {
+      setCurrent((c) => {
+        const next = (c + 1) % list.length;
+        setPrev(c);
+        setDirection("next");
+        return next;
+      });
+    }, 6000);
+  }, [list.length]);
 
   useEffect(() => {
     setMounted(true);
@@ -34,29 +53,65 @@ export default function Hero() {
     };
   }, [start]);
 
-  const go = (idx: number) => {
-    setCurrent((idx + SLIDES.length) % SLIDES.length);
-    start();
+  const handleNav = useCallback(
+    (target: number, dir: Direction) => {
+      go((target + list.length) % list.length, dir);
+      start();
+    },
+    [go, list.length, start]
+  );
+
+  const touchStartX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
+  const SWIPE_THRESHOLD = 50;
+
+  const onTouchStart = (e: React.TouchEvent) => {
+    if (list.length <= 1) return;
+    const t = e.touches[0];
+    touchStartX.current = t.clientX;
+    touchStartY.current = t.clientY;
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current == null || touchStartY.current == null) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touchStartX.current;
+    const dy = t.clientY - touchStartY.current;
+    touchStartX.current = null;
+    touchStartY.current = null;
+    if (Math.abs(dx) < SWIPE_THRESHOLD || Math.abs(dx) < Math.abs(dy)) return;
+    if (dx < 0) handleNav(current + 1, "next");
+    else handleNav(current - 1, "prev");
   };
 
   return (
     <section className="hero-section" id="hero">
-      <div className="hero-slides">
-        {SLIDES.map((src, i) => {
-          // Defer non-critical slides until after mount to protect the LCP.
+      <div
+        className="hero-slides"
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+      >
+        {list.map((slide, i) => {
           if (i > 0 && !mounted) return null;
+          const isExternal =
+            /^https?:\/\//.test(slide.url) &&
+            !/\.public\.blob\.vercel-storage\.com/.test(slide.url);
+
+          const isActive = i === current;
+          const isLeaving = i === prev;
+          let cls = "hero-slide";
+          if (isActive) cls += ` is-active enter-${direction}`;
+          else if (isLeaving) cls += ` is-leaving leave-${direction}`;
+
           return (
-            <div
-              key={i}
-              className={`hero-slide${i === current ? " active" : ""}`}
-            >
+            <div key={`${slide.url}-${i}`} className={cls}>
               <Image
-                src={src}
-                alt=""
+                src={slide.url}
+                alt={slide.alt}
                 fill
                 priority={i === 0}
                 sizes="100vw"
                 quality={70}
+                unoptimized={isExternal}
                 style={{ objectFit: "cover", objectPosition: "center" }}
               />
             </div>
@@ -76,52 +131,58 @@ export default function Hero() {
             <span className="gradient-text">İnşa Ediyoruz</span>
           </h1>
           <p className="hero-description scroll-anim animate-slide-up delay-1">
-            SFKC İnşaat Harita; otoyol ve karayolu taahhüt projelerinde, modern
-            harita mühendisliği ve İHA/drone destekli yüksek hassasiyetli ölçüm
+            SFKC İnşaat; otoyol ve karayolu taahhüt projelerinde, modern harita
+            mühendisliği ve İHA/drone destekli yüksek hassasiyetli ölçüm
             teknolojileriyle, uzman kadromuzla geleceğin yollarını inşa ediyor.
           </p>
           <div className="hero-actions scroll-anim animate-slide-up delay-2">
             <Link href="/#services" className="btn btn-primary">
               Hizmet Alanları
             </Link>
-            <Link href="/#contact" className="btn btn-secondary">
-              Projeleri Planlayalım
+            <Link href="/projelerimiz" className="btn btn-secondary">
+              Projelerimiz
             </Link>
           </div>
         </div>
       </div>
 
-      <div className="hero-controls">
-        <button
-          className="hero-control-btn"
-          aria-label="Önceki Görsel"
-          onClick={() => go(current - 1)}
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
-            <polyline points="15 18 9 12 15 6" />
-          </svg>
-        </button>
-        <button
-          className="hero-control-btn"
-          aria-label="Sonraki Görsel"
-          onClick={() => go(current + 1)}
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
-            <polyline points="9 18 15 12 9 6" />
-          </svg>
-        </button>
-      </div>
+      {list.length > 1 && (
+        <>
+          <div className="hero-controls">
+            <button
+              className="hero-control-btn"
+              aria-label="Önceki Görsel"
+              onClick={() => handleNav(current - 1, "prev")}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+            <button
+              className="hero-control-btn"
+              aria-label="Sonraki Görsel"
+              onClick={() => handleNav(current + 1, "next")}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+          </div>
 
-      <div className="hero-dots">
-        {SLIDES.map((_, i) => (
-          <button
-            key={i}
-            className={`hero-dot${i === current ? " active" : ""}`}
-            aria-label={`${i + 1}. Slayt`}
-            onClick={() => go(i)}
-          />
-        ))}
-      </div>
+          <div className="hero-dots">
+            {list.map((s, i) => (
+              <button
+                key={`dot-${s.url}-${i}`}
+                className={`hero-dot${i === current ? " active" : ""}`}
+                aria-label={`${i + 1}. Slayt`}
+                onClick={() =>
+                  handleNav(i, i > current ? "next" : "prev")
+                }
+              />
+            ))}
+          </div>
+        </>
+      )}
 
       <Link href="/#about" className="scroll-indicator" aria-label="Aşağı Kaydır">
         <span className="indicator-mouse">

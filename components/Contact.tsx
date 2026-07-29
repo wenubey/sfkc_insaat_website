@@ -143,49 +143,49 @@ export default function Contact() {
               <form onSubmit={handleSubmit} noValidate>
                 <div className="form-row">
                   <div className={`form-group${errors.name ? " has-error" : ""}`}>
-                    <input type="text" name="name" placeholder=" " onInput={() => clearError("name")} />
-                    <label>Adınız Soyadınız *</label>
+                    <input id="form-name" type="text" name="name" placeholder=" " autoComplete="name" onInput={() => clearError("name")} />
+                    <label htmlFor="form-name">Adınız Soyadınız *</label>
                     <span className="error-msg">Lütfen adınızı yazın.</span>
                   </div>
                   <div className="form-group">
-                    <input type="text" name="company" placeholder=" " />
-                    <label>Kurum / Şirket Adı</label>
+                    <input id="form-company" type="text" name="company" placeholder=" " autoComplete="organization" />
+                    <label htmlFor="form-company">Kurum / Şirket Adı</label>
                   </div>
                 </div>
 
                 <div className="form-row">
                   <div className={`form-group${errors.email ? " has-error" : ""}`}>
-                    <input type="email" name="email" placeholder=" " onInput={() => clearError("email")} />
-                    <label>E-posta Adresiniz *</label>
+                    <input id="form-email" type="email" name="email" placeholder=" " autoComplete="email" onInput={() => clearError("email")} />
+                    <label htmlFor="form-email">E-posta Adresiniz *</label>
                     <span className="error-msg">Lütfen geçerli bir e-posta girin.</span>
                   </div>
                   <div className="form-group">
-                    <input type="tel" name="phone" placeholder=" " />
-                    <label>İletişim Numarası</label>
+                    <input id="form-phone" type="tel" name="phone" placeholder=" " autoComplete="tel" />
+                    <label htmlFor="form-phone">İletişim Numarası</label>
                   </div>
                 </div>
 
                 <div className={`form-group${errors.subject ? " has-error" : ""}`}>
-                  <select name="subject" required defaultValue="" onChange={() => clearError("subject")}>
+                  <select id="form-subject" name="subject" required defaultValue="" onChange={() => clearError("subject")}>
                     <option value="" disabled hidden />
                     <option value="harita">Harita Mühendisliği / İmar Ölçümü</option>
                     <option value="insaat">Yol Yapımı / Altyapı Taahhüt</option>
                     <option value="other">Diğer Sorular</option>
                   </select>
-                  <label className="select-label">Talep Alanı *</label>
+                  <label htmlFor="form-subject" className="select-label">Talep Alanı *</label>
                   <span className="error-msg">Lütfen bir alan seçin.</span>
                 </div>
 
                 <div className={`form-group${errors.message ? " has-error" : ""}`}>
-                  <textarea name="message" rows={4} placeholder=" " onInput={() => clearError("message")} />
-                  <label>Proje Talebiniz / Sorunuz *</label>
+                  <textarea id="form-message" name="message" rows={4} placeholder=" " onInput={() => clearError("message")} />
+                  <label htmlFor="form-message">Proje Talebiniz / Sorunuz *</label>
                   <span className="error-msg">Lütfen mesajınızı girin (en az 10 karakter).</span>
                 </div>
 
                 <div className={`checkbox-group${errors.kvkk ? " has-error" : ""}`}>
                   <input type="checkbox" id="form-kvkk" name="kvkk" onChange={() => clearError("kvkk")} />
                   <label htmlFor="form-kvkk">
-                    <a href="#">KVKK Açık Rıza Metni</a>&apos;ni okudum ve
+                    <a href="/kvkk" target="_blank" rel="noopener noreferrer">KVKK Aydınlatma Metni</a>&apos;ni okudum ve
                     onaylıyorum. *
                   </label>
                   <span className="error-msg">Devam etmek için onay vermelisiniz.</span>
