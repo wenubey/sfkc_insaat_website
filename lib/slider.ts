@@ -1,4 +1,5 @@
 import { put, list, del } from "@vercel/blob";
+import { optimizeImage, sanitizeBasename } from "./image";
 
 export type SliderConfig = {
   beforeUrl: string;
@@ -58,12 +59,14 @@ export async function uploadSliderImage(
   if (!isBlobConfigured()) {
     throw new Error("Vercel Blob yapılandırılmamış (BLOB_READ_WRITE_TOKEN eksik).");
   }
-  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+  const { buffer, contentType, extension } = await optimizeImage(file, {
+    maxWidth: 2400,
+  });
   const stamp = Date.now().toString(36);
-  const path = `slider/${slot}_${stamp}_${safeName}`;
-  const blob = await put(path, file, {
+  const path = `slider/${slot}_${stamp}_${sanitizeBasename(file.name)}.${extension}`;
+  const blob = await put(path, buffer, {
     access: "public",
-    contentType: file.type || "application/octet-stream",
+    contentType,
   });
   return { url: blob.url, pathname: blob.pathname };
 }
