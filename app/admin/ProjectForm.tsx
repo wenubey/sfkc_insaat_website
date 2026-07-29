@@ -21,10 +21,12 @@ export default function ProjectForm(props: Mode & { onDone?: () => void }) {
         const fd = new FormData(e.currentTarget);
         start(async () => {
           try {
-            if (isEdit) {
-              await updateProjectAction(initial!.id, fd);
-            } else {
-              await createProjectAction(fd);
+            const result = isEdit
+              ? await updateProjectAction(initial!.id, fd)
+              : await createProjectAction(fd);
+            if (result?.error) {
+              setError(result.error);
+              return;
             }
             (e.target as HTMLFormElement).reset();
             setPreview(null);

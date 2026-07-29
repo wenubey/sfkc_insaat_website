@@ -384,19 +384,30 @@ function isBlobConfigured(): boolean {
   return Boolean(process.env.BLOB_READ_WRITE_TOKEN);
 }
 
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
 async function readBlobJson(): Promise<Project[] | null> {
   if (!isBlobConfigured()) return null;
-  try {
-    const { blobs } = await list({ prefix: DATA_PATH, limit: 1 });
-    const entry = blobs.find((b) => b.pathname === DATA_PATH);
-    if (!entry) return null;
-    const res = await fetch(entry.url, { cache: "no-store" });
-    if (!res.ok) return null;
-    const parsed = (await res.json()) as Project[];
-    return Array.isArray(parsed) ? parsed : null;
-  } catch {
-    return null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const { blobs } = await list({ prefix: DATA_PATH, limit: 1 });
+      const entry = blobs.find((b) => b.pathname === DATA_PATH);
+      if (!entry) {
+        if (attempt < 2) await sleep(300);
+        continue;
+      }
+      const res = await fetch(entry.url, { cache: "no-store" });
+      if (!res.ok) {
+        if (attempt < 2) await sleep(300);
+        continue;
+      }
+      const parsed = (await res.json()) as Project[];
+      return Array.isArray(parsed) ? parsed : null;
+    } catch {
+      if (attempt < 2) await sleep(300);
+    }
   }
+  return null;
 }
 
 async function writeBlobJson(projects: Project[]): Promise<void> {

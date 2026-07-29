@@ -87,33 +87,50 @@ async function extractProjectFromFormData(
   return { name, category, location, alt, tag, ongoing, imgUrl, imgPath };
 }
 
-export async function createProjectAction(formData: FormData): Promise<void> {
-  await requireAuth();
-  const projects = await getProjects();
-  const data = await extractProjectFromFormData(formData);
-  const order = projects.length
-    ? Math.max(...projects.map((p) => p.order)) + 1
-    : 0;
-  const next: Project = { id: makeId(), order, ...data };
-  await saveProjects([...projects, next]);
-  revalidateFrontend();
-  revalidatePath("/admin");
+export type ProjectActionResult = { error?: string };
+
+export async function createProjectAction(
+  formData: FormData
+): Promise<ProjectActionResult> {
+  try {
+    await requireAuth();
+    const projects = await getProjects();
+    const data = await extractProjectFromFormData(formData);
+    const order = projects.length
+      ? Math.max(...projects.map((p) => p.order)) + 1
+      : 0;
+    const next: Project = { id: makeId(), order, ...data };
+    await saveProjects([...projects, next]);
+    revalidateFrontend();
+    revalidatePath("/admin");
+  } catch (err) {
+    return {
+      error: err instanceof Error ? err.message : "Proje eklenemedi.",
+    };
+  }
+  redirect("/admin");
 }
 
 export async function updateProjectAction(
   id: string,
   formData: FormData
-): Promise<void> {
-  await requireAuth();
-  const projects = await getProjects();
-  const existing = projects.find((p) => p.id === id);
-  if (!existing) throw new Error("Proje bulunamadı.");
-  const data = await extractProjectFromFormData(formData, existing);
-  const updated: Project = { ...existing, ...data };
-  await saveProjects(projects.map((p) => (p.id === id ? updated : p)));
-  revalidateFrontend();
-  revalidatePath("/admin");
-  revalidatePath(`/admin/projeler/${id}`);
+): Promise<ProjectActionResult> {
+  try {
+    await requireAuth();
+    const projects = await getProjects();
+    const existing = projects.find((p) => p.id === id);
+    if (!existing) throw new Error("Proje bulunamadı.");
+    const data = await extractProjectFromFormData(formData, existing);
+    const updated: Project = { ...existing, ...data };
+    await saveProjects(projects.map((p) => (p.id === id ? updated : p)));
+    revalidateFrontend();
+    revalidatePath("/admin");
+  } catch (err) {
+    return {
+      error: err instanceof Error ? err.message : "Proje güncellenemedi.",
+    };
+  }
+  redirect("/admin");
 }
 
 export async function deleteProjectAction(id: string): Promise<void> {
