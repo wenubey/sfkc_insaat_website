@@ -960,6 +960,14 @@ img {
     opacity: 0.55;
 }
 
+.portfolio-img-placeholder-logo {
+    width: auto;
+    height: 62%;
+    max-width: 70%;
+    object-fit: contain;
+    opacity: 0.85;
+}
+
 .portfolio-info-note {
     text-align: center;
     margin-top: 40px;

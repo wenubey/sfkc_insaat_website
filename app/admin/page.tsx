@@ -117,10 +117,25 @@ export default async function AdminHome() {
                         style={{
                           width: "100%",
                           height: "100%",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
                           background:
                             "linear-gradient(135deg, rgba(11,42,74,0.08), rgba(11,42,74,0.18))",
                         }}
-                      />
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src="/sfkc_logo_transparent.png"
+                          alt=""
+                          style={{
+                            maxWidth: "70%",
+                            maxHeight: "70%",
+                            objectFit: "contain",
+                            opacity: 0.85,
+                          }}
+                        />
+                      </div>
                     )}
                   </div>
                   <div className="project-row-meta">
